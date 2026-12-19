@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CalcBuddy</title><style>*{box-sizing:border-box}
+:root{--bg:#f8f9fd;--card:#fff;--ink:#191a30;--sub:#666a81;--rule:#e3e5ee;--accent:#6546e9;--soft:#efebff;--hover:#f5f3ff;--shadow:0 2px 5px #20204004;--banner:linear-gradient(108deg,#f0edff 5%,#e8e4ff 59%,#e1dbff);--ring:#b4a3ff;color-scheme:light}
+body.dark{--bg:#141425;--card:#202035;--ink:#f7f5ff;--sub:#b7b8cf;--rule:#393950;--accent:#b9a6ff;--soft:#38305a;--hover:#322e4e;--shadow:none;--banner:linear-gradient(106deg,#302850,#413668);--ring:#8971ef;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:550}
+button:hover{color:var(--accent)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+input,textarea,select{min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:11px;padding:11px 14px}
+input,textarea{width:100%}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--sub);opacity:.88}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,3.1vw,2.65rem);line-height:1.15;letter-spacing:-.048em;font-weight:720}
+h2{font-size:1.45rem;letter-spacing:-.035em;line-height:1.25}
+h3{font-size:1.1rem;letter-spacing:-.02em}
+.sub,small{color:var(--sub)}
+.ico{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{background:var(--card);border-bottom:1px solid var(--rule)}
+.top,.actions,.brand,nav,.tools,.tabs,.row,.between,.search,.entry,.line,.langwrap{display:flex;align-items:center}
+.top{max-width:1264px;margin:auto;padding:0 4%;height:78px;justify-content:space-between;position:relative}
+.brand{gap:10px;font-weight:750;font-size:1.45rem;letter-spacing:-1px}
+nav{gap:9px;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+nav button{border-radius:12px;padding:11px 18px;font-size:.96rem;color:var(--sub);font-weight:600}
+nav button.active{background:var(--soft);color:var(--accent)}
+.actions{gap:13px}
+.icon{width:38px;height:38px;border-radius:10px;color:var(--sub);flex:none}
+.icon:hover,.secondary:hover{background:var(--hover)}
+.icon .ico{width:22px;height:22px}
+.divider{height:21px;width:1px;background:var(--rule)}
+main{width:min(1060px,90%);margin:38px auto 72px}
+.hero{position:relative;background:var(--banner);border-radius:24px;display:flex;align-items:center;min-height:246px;padding:34px 4%;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(#9079e942 .8px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(90deg,transparent 40%,#000);z-index:-1}
+.art{position:absolute;right:1.5%;height:100%;width:40%;top:0;z-index:-1}
+.braces,.code .curve{display:none}.code .braces{display:block}
+.heroCopy{width:59%}
+.hero p{margin:8px 0 23px;font-size:1.04rem;color:#585675}
+.dark .hero p{color:#dcd4ff}
+.searchWrap{position:relative}
+.search{background:var(--card);border-radius:14px;padding:0 15px 0 19px;height:60px;gap:13px;box-shadow:0 4px 15px #3c246511,0 1px 3px #53428b0d;border:1px solid #8b79d52b;color:var(--sub)}
+.search:focus-within{box-shadow:0 0 0 3px #8c74ff36;border-color:var(--ring)}
+.search input{padding:0;outline:none;flex:1;border:none;background:none;color:var(--ink);height:100%}
+.search .ico{width:23px;height:23px}
+kbd{border:1px solid var(--rule);background:var(--bg);border-radius:6px;min-width:26px;text-align:center;font:15px/26px inherit;color:var(--sub)}
+.suggestions{position:absolute;z-index:4;top:calc(100% + 9px);width:100%;background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:0 14px 48px #24164022;padding:7px;max-height:min(350px,44vh);overflow:auto;overscroll-behavior:contain}
+.suggestions [role=option]{display:flex;align-items:center;gap:12px;cursor:pointer;padding:10px 12px;border-radius:10px;overflow-wrap:anywhere}
+.suggestions [aria-selected=true],.suggestions [role=option]:hover{background:var(--hover);color:var(--accent)}
+.suggestions small{margin-left:auto;font-size:.83rem;white-space:nowrap}
+.suggestions p{margin:9px;font-size:.94rem;color:var(--sub)}
+.tools,.between{justify-content:space-between;gap:12px}
+.tools{margin:26px 0 22px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.tabs{gap:30px}
+.tabs button{position:relative;color:var(--sub);height:44px;white-space:nowrap;font-size:.99rem}
+.tabs .ico,.primary .ico,.secondary .ico{width:19px;height:19px}
+.tabs button.active,.tabs button:hover{color:var(--accent)}
+.tabs button.active:after{content:"";background:var(--accent);height:3px;position:absolute;bottom:-13px;width:100%;border-radius:5px}
+.primary,.secondary,select{border-radius:11px;font-size:.94rem;font-weight:600;min-height:42px;padding:9px 17px}
+.primary,.key.equal{color:white;background:#6746ed;box-shadow:0 2px 4px #3d279b14}
+.primary:hover,.key.equal:hover{color:#fff;background:#5935dd}
+.secondary,select{background:var(--card);border:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.entry,.panel,dialog{background:var(--card);border:1px solid var(--rule);border-radius:17px;box-shadow:var(--shadow);min-width:0}
+.entry{padding-right:17px;transition:border-color .15s,box-shadow .15s}
+.entry:hover{border-color:var(--ring);box-shadow:0 4px 18px #3826800a}
+.entry .open{flex:1;padding:22px;justify-content:flex-start;gap:18px;text-align:left;min-width:0;border-radius:16px;align-self:stretch}
+.open strong{display:block;letter-spacing:-.025em;font-size:1.1rem;font-weight:650;overflow-wrap:anywhere;line-height:1.32}
+.open small{display:block;font-size:.92rem;font-weight:400;margin-top:4px;overflow-wrap:anywhere}
+.glyph{width:60px;height:60px;flex:none;border-radius:15px;display:inline-grid;place-items:center;font:italic 600 29px Georgia,serif;letter-spacing:-1.5px}
+.glyph.wide{font-size:22px}.gly0{background:#eee9ff;color:#7144e7}.gly1{background:#ddf6ed;color:#108868}.gly2{background:#e3efff;color:#346cd9}.gly3{background:#ffeddb;color:#dc701c}.gly4{background:#fce5f0;color:#c44380}.gly5{background:#dcf5fa;color:#127c96}
+.glyph .ico{width:29px;height:29px}
+.star{color:#9599ad}.dark .star{color:#c3c3d7}.star:hover,.star.on{color:#eaa21b}.star.on .ico{fill:#ffca49}
+.panel,dialog{padding:28px}
+.panel{overflow-wrap:anywhere}
+.row,.line{gap:12px}.row{flex-wrap:wrap}.line{min-width:0}
+.detail{margin-top:24px}
+.detail .between{margin-bottom:21px}
+.detail .label{color:var(--sub);font-size:.9rem;margin-bottom:4px}
+.detail p{line-height:1.72;white-space:pre-wrap;max-width:80ch}
+.detail h3{margin:20px 0 6px}
+.formula{display:block;padding:19px;background:var(--hover);font:1.27rem/1.55 Cambria,Georgia,serif;white-space:pre-wrap;border-radius:12px;margin:18px 0}
+.related{margin:26px 0 14px}
+.empty{padding:46px 20px;text-align:center;grid-column:1/-1}
+.empty .ico{width:32px;height:32px;color:var(--accent);margin-bottom:10px}
+.empty p{margin-top:6px}
+.langwrap{position:relative}.langwrap .ico{position:absolute;right:11px;pointer-events:none;width:17px}
+select{appearance:none;padding-right:36px}
+pre{background:#1e1c35;color:#f3edff;border-radius:14px;padding:22px;overflow:auto;font:15px/1.65 Consolas,monospace}
+pre b{color:#c4a2ff}pre i{color:#92ddcf;font-style:normal}
+dialog{color:var(--ink);width:min(540px,92vw);max-height:86vh;box-shadow:0 12px 58px #110b3530}
+dialog::backdrop{background:#18143855;backdrop-filter:blur(3px)}
+label{display:block;font-size:.92rem;font-weight:550}label input,label textarea{display:block;margin:6px 0 14px;font-weight:400;font-size:1rem}
+dialog .between{margin-bottom:15px}
+#toast{position:fixed;bottom:27px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:13px;background:#25223e;color:white;display:none;z-index:20;text-align:center}
+.listItem{display:block;text-align:left;overflow-wrap:anywhere;width:100%;padding:13px 0;border-top:1px solid var(--rule)}
+.listItem small{display:block}
+.calcGrid{display:grid;grid-template-columns:1.17fr 1fr;gap:22px;align-items:start}
+.calcGrid h1{font-size:1.7rem}.calcGrid .panel{padding:22px}
+.display{border-radius:16px;margin:20px 0 15px;background:var(--banner);padding:19px}
+.display input{padding:3px;background:none;text-align:right;border:0;font-size:1.3rem}
+#result{display:block;font-size:2.3rem;text-align:right;font-weight:620;letter-spacing:-1.4px;min-height:55px;overflow-wrap:anywhere}
+#result.long{font-size:1.27rem}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.key{border-radius:13px;background:var(--bg);min-height:clamp(46px,6.5vh,65px);font-size:1.25rem}
+.key.op{background:var(--soft);color:var(--accent)}.key:hover{box-shadow:inset 0 0 0 1px var(--ring)}
+#extra:not(:empty){margin-bottom:16px}.funcs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.funcs button{background:var(--hover);font-size:.93rem;border-radius:9px;padding:8px 2px;color:var(--accent)}
+#extra p{margin-top:8px;font-size:.9rem}
+.ask .ico{color:var(--accent)}
+.ask p,.ask .row{margin:14px 0}
+.ask .example{display:flex;justify-content:flex-start;width:100%;text-align:left;font-size:.94rem;border-bottom:1px solid var(--rule);padding:15px 0}
+.chat{display:flex;align-items:center;gap:4px;border:1px solid var(--rule);border-radius:15px;padding:7px;margin-top:17px}
+.chat input{padding:8px;border:none}
+.chat .primary{padding:10px}.chat .primary .ico{color:white}
+#messages{max-height:300px;overflow:auto}
+.bubble{border-radius:12px;background:var(--bg);padding:10px 13px;white-space:pre-wrap;margin-top:12px;overflow-wrap:anywhere}
+.user{background:var(--soft);margin-left:25px}
+@media(max-width:930px){
+.top{padding:0 3%}nav{position:static;transform:none;gap:0}nav button{padding:10px 12px}.actions{gap:5px}
+main{width:93%;margin-top:25px}.entry .open{padding:17px;gap:13px}.entry{padding-right:10px}.glyph{width:50px;height:50px}.grid{gap:13px}
+.hero{min-height:220px;padding:30px 4%}.heroCopy{width:63%}.art{right:0;width:38%}.open strong{font-size:1.02rem}.calcGrid{gap:14px}
+}
+@media(max-width:760px){
+.top{height:auto;flex-wrap:wrap;padding:14px 4% 10px;gap:13px}.brand svg{width:32px;height:32px}.brand{font-size:1.3rem}
+nav{order:3;width:100%;justify-content:space-between}nav button{flex:1;padding:10px 7px;font-size:.9rem;gap:6px}
+main{width:92%;margin-top:20px}.grid,.calcGrid{grid-template-columns:1fr}.hero{min-height:unset;border-radius:20px;padding:25px 22px}.heroCopy{width:100%}
+.hero p{width:65%;font-size:.93rem;margin:7px 0 21px}.art{width:34%;top:2px;height:62%}
+.search{height:51px;padding-left:13px;gap:9px}.search input{font-size:1rem}.search kbd{display:none}
+.tabs{gap:19px}.tools{margin:16px 0}.tabs button,.primary,.secondary,select{font-size:.89rem}.tabs button{gap:6px}
+.entry .open{padding:15px}.panel,dialog,.calcGrid .panel{padding:18px}.detail .between{flex-wrap:wrap}.suggestions small{display:none}
+}
+@media(max-width:510px){
+nav button{font-size:.82rem;gap:4px}nav .ico{width:16px;height:16px}
+.hero{padding:21px 16px}h1{font-size:1.84rem}.hero p{line-height:1.35;width:67%}
+.tabs{gap:17px}.tabs .ico{display:none}.tabs button{font-size:.87rem}.tools{gap:5px}
+.primary,.secondary,select{padding:9px 11px}select{padding-right:30px}.primary{gap:4px}
+.tools .primary .ico{width:16px}.entry{padding-right:8px}.open small{font-size:.86rem}.glyph{width:46px;height:46px;border-radius:12px;font-size:24px}.glyph.wide{font-size:18px}
+.search input{font-size:.92rem}.search{padding-right:8px}.search .ico{width:19px}
+.line{flex-wrap:wrap}.tools.codeTools{flex-wrap:wrap}.actions{gap:7px}.tabs button.active:after{bottom:-12px}.tools .primary{font-size:.83rem}
+}
+@media(max-width:379px){nav button{flex:auto;padding:8px 5px}nav .ico{display:none}.tabs{gap:10px}.tools .primary .ico{display:none}.tools .primary{padding:6px}.tabs button{font-size:.81rem}.hero p{width:80%}.art{width:29%}.tools{flex-wrap:wrap}.tabs button.active:after{bottom:-4px}}
+
+/* Keep the controls accessible while reading a long solution. */
+.hero{z-index:3}
+.reading .hero{padding:0;min-height:0;background:none}
+.reading .hero:before,.reading .hero p,.reading .art{display:none}
+.reading .heroCopy{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
+.reading .hero h1{font-size:1.9rem}
+.reading .searchWrap{flex:1;max-width:590px}
+.reading .search{height:52px}
+.reading .tools{position:sticky;top:0;z-index:2;background:var(--bg);margin:12px 0;padding-top:10px}
+.detail{margin-top:16px}
+.detail>.between:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.detail .line{flex-wrap:nowrap}
+.detail .line>div{min-width:0}
+.detail .actions{gap:4px}
+pre{tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .reading .hero h1{display:none}
+ .reading .searchWrap{max-width:100%}
+ .reading .tools{margin:5px 0 12px;padding-top:6px}
+ .detail .glyph{display:none}
+ .detail h2{font-size:1.23rem}
+ .detail .actions{gap:0}
+ .detail .between:first-child{gap:5px;margin-bottom:14px}
+ .formula{padding:12px;font-size:1.16rem}
+ pre{font-size:.84rem;line-height:1.6;padding:14px}
+ .detail p{font-size:.97rem}
+}
+@media(max-width:400px){.tabs{gap:11px}.tools select{font-size:.82rem;padding-left:8px;padding-right:23px}.langwrap .ico{right:5px}.tools .primary{padding:8px}.tools .primary .ico{display:none}}
+
+
+/* Students, shared folders and the portable chat panel */
+main{margin-bottom:108px}
+.top nav{position:static;transform:none;gap:4px}
+.top nav button{padding:11px 14px}
+.student,.sparkBadge,#askFab{display:inline-grid;place-items:center;flex:none;border-radius:50%}
+.student{width:37px;height:37px;background:var(--soft);color:var(--accent);font-weight:700;font-size:.91rem;border:1px solid var(--ring)}
+.student:hover{box-shadow:0 0 0 3px var(--soft)}
+#floatRoot{--keyboard:0px;--visible:100dvh;position:fixed;bottom:calc(23px + env(safe-area-inset-bottom,0px) + var(--keyboard));right:max(24px,env(safe-area-inset-right));z-index:15}
+#askFab,.sparkBadge{background:linear-gradient(140deg,#9575ff,#653def 65%,#4d28cd);color:#fff}
+#askFab{width:60px;height:60px;box-shadow:0 6px 22px #5131cd4f,0 0 0 3px var(--card);transition:transform .16s}
+#askFab:hover{transform:translateY(-3px)}
+.sparkBadge{width:43px;height:43px}.sparkBadge svg{width:26px}
+#askPanel{display:flex;flex-direction:column;min-width:0;padding:21px}
+#askPanel h2{font-size:1.2rem}
+#askPanel small{font-size:.83rem}
+#floatRoot #askPanel{width:min(385px,calc(100vw - 40px));border-radius:22px;box-shadow:0 16px 64px #25136130,0 0 0 1px #6552e40c;max-height:calc(var(--visible) - 44px);overflow:auto}
+#askPanel .between,#askPanel form{flex:none}
+#askPanel #examples{min-height:0;overflow:auto}
+#askPanel #messages{min-height:0;overscroll-behavior:contain}
+#askPanel #messages:not(:empty){min-height:min(155px,25vh)}
+#askPanel .chat input{outline-offset:0}
+#chatDock{min-width:0}
+.driveHero{min-height:222px}
+.driveHero .primary,.driveHero .secondary{min-height:46px;padding-inline:19px}
+.driveHero .art{right:2.7%}
+.driveHero .secondary{color:var(--accent);border-color:#9483f333}
+.identity{display:flex;gap:9px;align-items:center;font-size:.88rem;color:var(--sub);margin:15px 2px 0}
+.identity button{font-weight:500}
+.identity .ico,.access .ico,.stats .ico{width:16px;height:16px}
+#profileLink{color:var(--accent);font-weight:650;overflow-wrap:anywhere}
+.folderTools{margin-top:24px}
+.filter{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:12px;background:var(--card);padding:0 12px;max-width:235px;color:var(--sub)}
+.filter input{border:0;outline:none;padding:9px 0;background:none;color:var(--ink)}
+.filter:focus-within{box-shadow:0 0 0 2px var(--ring)}
+.filter .ico{width:18px}
+#folderList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.folderCard{display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--rule);border-radius:19px;box-shadow:var(--shadow);padding:21px}
+.folderCard:hover{border-color:var(--ring)}
+.folderOpen{display:flex;flex-direction:column;align-items:stretch;justify-content:start;text-align:left;flex:1;gap:3px}
+.folderHead,.access,.stats span{display:flex;align-items:center;gap:6px}
+.folderHead{justify-content:space-between;margin:0 0 12px}
+.folderArt{width:59px;height:51px;flex:none}
+.access{font-size:.84rem;color:var(--sub);font-weight:500}
+.folderOpen strong{letter-spacing:-.55px;font-size:1.2rem;font-weight:650;overflow-wrap:anywhere}
+.folderOpen small,.stats{font-size:.88rem;font-weight:400;overflow-wrap:anywhere}
+.stats{margin-top:17px;padding-top:16px;border-top:1px solid var(--rule);color:var(--sub);gap:8px;flex-wrap:wrap}
+.mini{font-size:.9rem;padding:6px 14px;min-height:35px;background:var(--soft);border:none;color:var(--accent)}
+.mini:hover{background:#6746ed;color:#fff}
+.crumb{margin-bottom:19px;color:var(--sub);font-size:.95rem}
+.crumb button{color:var(--accent)}
+.folderDetail{padding:23px}
+.folderDetail .line{flex-wrap:nowrap;overflow-wrap:anywhere}
+.folderDetail .line>div,.entry .open>span{min-width:0}
+.folderDetail h2{margin-bottom:4px}
+.folderDetail .row{gap:3px}
+#reloadFiles .ico{transform:rotate(24deg)}
+.codeLine{background:var(--hover);padding:10px 14px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:9px;border-radius:12px}
+.codeLine strong,.resultRow small{display:block}
+.codeLine strong{color:var(--accent);font:600 1rem/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.help{font-size:.95rem;line-height:1.55;margin:14px 0 19px;overflow-wrap:anywhere}
+.shareMode select,.shareMode{width:100%;display:flex}.shareMode{margin-top:6px}
+.resetLine{display:flex;gap:8px;margin-bottom:16px;align-items:flex-start}
+.resetLine input{width:18px;height:18px;flex:none;margin:2px 0}
+.materialsHead{margin:26px 0 18px}
+.materialsHead small{font-size:1rem}
+.materials{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.materials .entry{padding:0}.materials .open{width:100%}
+.resultRow,.picked{border-top:1px solid var(--rule);padding:14px 0;overflow-wrap:anywhere}
+.resultRow{margin-top:14px}
+.resultRow div{min-width:0}
+.picked{font-size:.92rem}
+dialog h2{overflow-wrap:anywhere;min-width:0}
+.danger,#driveError{color:#bd275a}.dark .danger,.dark #driveError{color:#ff9aba}
+#driveError{margin-top:16px}
+#imageSlot img{display:block;width:100%;max-height:48vh;object-fit:contain;background:var(--bg);border-radius:12px;margin-bottom:14px}
+button:disabled,button[data-busy]{opacity:.6;cursor:progress}
+@media(max-width:1050px){
+ .top nav button{padding:10px 11px;font-size:.91rem;gap:7px}
+ .actions{gap:5px}.top{padding-inline:2.5%}
+ .top .brand{font-size:1.25rem;gap:7px}
+ .folderCard{padding:16px}.stats{font-size:.81rem}.stats span{gap:3px}
+}
+@media(max-width:925px){
+ .top nav button{font-size:.87rem;padding-inline:10px}
+ .top nav .ico{display:none}
+ #folderList{grid-template-columns:1fr 1fr}
+ .driveHero .art{right:.5%}
+}
+@media(max-width:760px){
+ .top{padding:12px 4% 9px;gap:10px}
+ .top nav{gap:3px}.top nav button{padding:9px 7px;font-size:.9rem}
+ .top nav .ico{display:block}
+ .top .actions{gap:8px}.student{width:33px;height:33px;font-size:.83rem}
+ .top .divider{display:none}
+ .driveHero .art{width:36%;height:67%;top:2px;right:1%}
+ .driveHero{min-height:0;padding:23px 18px}
+ .driveHero .primary,.driveHero .secondary{padding:9px 15px;min-height:42px;font-size:.93rem}
+ .driveHero .row{gap:10px}
+ .driveHero p{margin-bottom:20px}
+ .folderTools{display:grid;grid-template-columns:1fr;gap:13px;margin:12px 0 16px;padding:0;border:0}
+ .folderTools .tabs{border-bottom:1px solid var(--rule);justify-content:flex-start;gap:25px}
+ .folderTools .tabs button{height:47px;font-size:.95rem}
+ .folderTools .tabs button.active:after{bottom:-1px}
+ .folderTools .filter{max-width:none}
+ .folderDetail{padding:17px}
+ .folderDetail .folderArt{width:43px;height:auto}
+ .folderDetail .between{align-items:flex-start}
+ .folderDetail h2,.materialsHead h2{font-size:1.2rem}
+ .folderDetail .row{flex-wrap:nowrap}
+ .materials{grid-template-columns:1fr}
+ .codeLine strong{font-size:.91rem}
+ #floatRoot{bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--keyboard));right:16px}
+ #floatRoot #askPanel{width:min(385px,calc(100vw - 32px));max-height:calc(var(--visible) - 32px);padding:16px}
+ #askFab{width:54px;height:54px}
+ #askPanel .line{gap:9px;flex-wrap:nowrap}
+ #askPanel .chat{margin-top:12px}
+ #toast{bottom:85px;min-width:min(78%,310px);font-size:.9rem;pointer-events:none}
+ #chatDock:empty{display:none}
+}
+@media(max-width:600px){
+ .top nav button{gap:5px;flex:auto;font-size:.86rem;padding:9px 5px}
+ .top nav .ico{width:16px;height:16px}
+ #folderList{grid-template-columns:1fr;gap:12px}
+ .folderCard{padding:15px 17px}
+ .folderOpen{display:grid;grid-template-columns:49px 1fr;column-gap:13px;align-items:center;row-gap:0}
+ .folderHead{grid-row:span 2;margin:0}
+ .folderHead .access{display:none}
+ .folderArt{width:48px;height:43px}
+ .folderOpen strong{font-size:1.08rem}
+ .folderOpen small{font-size:.86rem}
+ .stats{margin-top:12px;padding-top:11px;font-size:.87rem;justify-content:flex-start;gap:17px}
+ .stats button{margin-left:auto}
+ .stats span{gap:5px}
+}
+@media(max-width:490px){
+ .top nav .ico{display:none}.top nav button{font-size:.84rem;padding-inline:4px}
+ .folderTools .tabs{justify-content:space-between;gap:10px}.folderTools .tabs button{font-size:.93rem;gap:6px}
+ .folderTools .tabs .ico{display:block;width:17px;height:17px}
+ .identity{font-size:.83rem;gap:6px;flex-wrap:wrap}
+ .driveHero .art{height:62%;width:35%;top:5px}
+ .driveHero p{font-size:.9rem;width:65%}
+ .folderDetail .folderArt{display:none}
+ .folderDetail .icon{width:32px}
+ .driveHero .primary,.driveHero .secondary{padding:9px 13px;font-size:.9rem;gap:6px}
+}
+@media(max-width:380px){
+ .top nav button{font-size:.77rem;padding-inline:3px}
+ .folderTools .tabs .ico{display:none}
+ .driveHero .primary,.driveHero .secondary{font-size:.83rem;padding:8px}
+ .driveHero .row{gap:6px}
+ .folderTools .tabs button{font-size:.85rem}
+ .identity{font-size:.8rem}
+ .stats{gap:10px;font-size:.81rem}
+ .stats .mini{padding:5px 10px}
+ .codeLine strong{font-size:.83rem}
+ .top .brand{font-size:1.13rem}
+ .top .actions{gap:2px}
+ .top nav{gap:1px}
+ #askPanel .sparkBadge{display:none}
+}
+
+
+.filter input{margin:0}
+@media(max-width:600px){
+ .folderCard{position:relative}
+ .folderOpen{padding-right:59px}
+ .stats .mini{position:absolute;right:15px;top:19px}
+ .stats{padding-top:10px;margin-top:10px}
+ .folderTools .filter{height:44px}
+ .folderTools .tabs button{height:44px}
+}
+@media(max-width:380px){
+ .folderOpen{grid-template-columns:36px 1fr;column-gap:10px;padding-right:49px}
+ .folderOpen strong{font-size:.98rem}
+ .folderHead .folderArt{width:36px}
+}
+
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#694af2"/><path d="M8 13h9m-4.5-4.5v9M24 13h8M9.5 24l6.5 6.5m0-6.5-6.5 6.5M24 25h8m-8 5h8" fill="none" stroke="white" stroke-width="2.65" stroke-linecap="round"/></svg>CalcBuddy</div>
+<nav id="nav" aria-label="Tools"></nav>
+<div class="actions"><button class="icon" id="historyBtn" title="Calculation history" aria-label="Calculation history"></button><span class="divider"></span><button class="icon" id="theme" title="Toggle theme" aria-label="Toggle theme"></button><button id="student" class="student" title="Your username and ID" aria-label="Student profile">…</button></div>
+</div></header>
+<main id="content"></main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<template id="art">
+<svg class="art" viewBox="0 0 430 248" fill="none" aria-hidden="true">
+<defs>
+<pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 13V0H13" stroke="#d7d5fc" stroke-width="1.1"/></pattern>
+<linearGradient id="area" x2="0" y2="1"><stop stop-color="#9a83ff" stop-opacity=".58"/><stop offset="1" stop-color="#cabfff" stop-opacity=".23"/></linearGradient>
+<linearGradient id="cover" x2=".85" y2=".9"><stop stop-color="#a490ff"/><stop offset="1" stop-color="#7757ed"/></linearGradient>
+<path id="glint" d="M0-12Q1.6-1.6 10 0Q1.6 1.6 0 12Q-1.6 1.6-10 0Q-1.6-1.6 0-12"/>
+<g id="ring" stroke-linecap="round"><circle r="4" fill="#6352bc"/><path d="M-2 0C-25 -3 -22 13 -14 12" stroke="#362864" stroke-width="6"/><path d="M-2 0C-25 -3 -22 13 -14 12" stroke="#9c86ff" stroke-width="3.3"/></g>
+</defs>
+<ellipse cx="229" cy="215" rx="122" ry="11" fill="#a190ff" opacity=".22"/>
+<path d="M57 172C-16 136 43 90 61 125C75 153 -5 161 133 194S441 129 399 109C375 97 355 138 418 141" stroke="#ad9afc" stroke-width="1.8" stroke-dasharray="5 6" stroke-linecap="round"/>
+<g fill="#8865f3"><use href="#glint" x="115" y="35"/><use href="#glint" x="368" y="158"/><use href="#glint" transform="translate(69 193) scale(.55)"/></g>
+<g fill="#ffb348"><use href="#glint" x="89" y="145"/><use href="#glint" x="297" y="30"/></g>
+<g class="symbols" font-family="Georgia,serif" font-weight="bold" fill="#9174f1">
+<text transform="translate(51 86) rotate(-13)" font-size="43" font-style="italic">π</text>
+<text transform="translate(351 65) rotate(12)" font-size="36">∑</text>
+<text transform="translate(327 215) rotate(-9)" font-size="29" font-style="italic">√x</text>
+</g>
+<g class="book" transform="translate(203 119) rotate(-12)" stroke="#3d2e78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="-72" y="-82" width="157" height="186" rx="14" fill="url(#cover)"/>
+<rect x="-72" y="-88" width="151" height="185" rx="12" fill="#d1c6ff"/>
+<path d="M-48 93H67Q74 93 76 88" stroke="#9080d7" stroke-width="1.3"/>
+<rect x="-74" y="-92" width="150" height="181" rx="11" fill="#fffefa"/>
+<rect x="-59" y="-82" width="126" height="161" fill="url(#grid)" stroke="none"/>
+<path d="M-47-91V88" stroke="#b5a2fe" stroke-width="1.5"/>
+<use href="#ring" x="-63" y="-74"/><use href="#ring" x="-63" y="-50"/><use href="#ring" x="-63" y="-26"/><use href="#ring" x="-63" y="-2"/><use href="#ring" x="-63" y="22"/><use href="#ring" x="-63" y="46"/><use href="#ring" x="-63" y="70"/>
+<path d="M-29 87v28l10-7 9 7V87Z" fill="#ffb64d"/>
+<g class="curve">
+<path d="M-32 20Q-7 -65 15 -11T59 -11V28H-32Z" fill="url(#area)" stroke="none"/>
+<path d="M-36 28H62m-4-4 4 4-4 4M-19 44V-58m-4 5 4-5 4 5" stroke-width="2.2"/>
+<path d="M-32 20Q-7 -65 15 -11T59 -11" stroke="#7648f1" stroke-width="4.2"/>
+<circle cx="15" cy="-11" r="4.4" fill="white" stroke="#7648f1"/>
+<text x="-12" y="69" fill="#483781" font-family="Georgia,serif" font-size="26" font-style="italic" stroke="none">f (x)</text>
+</g>
+<g class="braces" stroke-width="6" stroke="#7752ed"><path d="M-7-29l-22 22 22 21m39-43 22 22-22 21m-12-59L4 29"/><path d="M-26 52h35m9 0h27m-71 13h25" stroke-width="4" stroke="#a198d8"/></g>
+</g>
+<g transform="translate(324 64) rotate(31)" stroke="#402f75" stroke-width="2.5" stroke-linejoin="round">
+<path fill="#ff9aa7" d="M0 13V3Q0-6 8-6h9q8 0 8 9v10Z"/>
+<path fill="#ffcc65" d="M0 12h25v118l-12.5 29L0 130Z"/>
+<path d="M18 18h6v110h-6z" fill="#f39230" stroke="none"/>
+<path d="M7 19v108" stroke="#ffeda2" stroke-width="4"/>
+<path d="M0 129l6-4 6 4 6-4 7 4-12.5 30Z" fill="#ffe3bc"/>
+<path d="M9 150h7l-3.5 9Z" fill="#49367f"/>
+<path d="M0 9h25v10H0z" fill="#eeeafe"/>
+</g>
+</svg>
+</template>
+<div id="floatRoot"><button id="askFab" aria-label="Ask CalcBuddy" aria-expanded="false" aria-controls="askPanel" title="Ask CalcBuddy"></button></div><script>const $=id=>document.getElementById(id);
+const paths={
+ calc:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M7 7h10M8 12h1m6 0h1m-8 4h1m6 0h1"/>',
+ spark:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>',
+ notes:'<path d="M5 3h13a2 2 0 0 1 2 2v15H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2Zm0 14h15M9 7h7m-7 4h5"/>',
+ code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>',
+ hist:'<path d="M3 12a9 9 0 1 1 3 7M3 5v7h7m2-5v5l4 2"/>',
+ mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>',
+ send:'<path d="m3 3 19 9-19 9 4-9Zm4 9h15"/>',
+ wave:'<path d="M2 12h3l2-6 4 13 3-15 3 12 2-4h3"/>',
+ bulb:'<path d="M9 18h6m-5 3h4M8 15c0-3-3-4-3-8a7 7 0 0 1 14 0c0 4-3 5-3 8l-1 2H9Z"/>',
+ graph:'<path d="M3 3v18h18M5 16l5-7 4 4 7-10"/>'
+};
+const icon=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+paths[n]+'</svg>';
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('Storage unavailable. Changes will last only for this session.');return false}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let timer;function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',2600)}
+function pretty(n){if(!Number.isFinite(n))throw Error('Result is undefined');return String(Number(n.toPrecision(12)))}
+function parse(s){
+s=s.replace(/²/g,'^2').replace(/³/g,'^3').replace(/π/g,'pi').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\*\*/g,'^');
+let tokens=s.match(/(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?|[a-zA-Z]+|[()+\-*/^%]/g)||[];
+if(tokens.join('')!==s.replace(/\s/g,''))throw Error('Unsupported expression');
+tokens=tokens.flatMap((t,j)=>j&&(/^\d|^\./.test(tokens[j-1])||[')', 'x','pi','e'].includes(tokens[j-1]))&&(/^[a-z(]/.test(t))?['*',t]:[t])
+let i=0;function atom(){let t=tokens[i++];if(t==='-')return ['neg',power()];if(t==='+')return atom();if(t==='('){let a=sum();if(tokens[i++]!==')')throw Error('Missing )');return a}if(t===undefined)throw Error('Incomplete expression');if(/^\d|^\./.test(t))return ['n',Number(t)];if(['x','pi','e'].includes(t))return ['v',t];if(['sin','cos','tan','sqrt','ln','log','exp','abs'].includes(t)){if(tokens[i++]!=='(')throw Error('Use function parentheses');let a=sum();if(tokens[i++]!==')')throw Error('Missing )');return [t,a]}throw Error('Unknown symbol '+t)}
+function power(){let a=atom();while(tokens[i]==='%'){i++;a=['/',a,['n',100]]}if(tokens[i]==='^'){i++;a=['^',a,power()]}return a}
+function product(){let a=power();while(['*','/'].includes(tokens[i])){let op=tokens[i++];a=[op,a,power()]}return a}
+function sum(){let a=product();while(['+','-'].includes(tokens[i])){let op=tokens[i++];a=[op,a,product()]}return a}
+let a=sum();if(i!==tokens.length)throw Error('Use explicit multiplication');return a}
+const N=n=>['n',n], X=['v','x'];
+function ev(a,x){let [o,l,r]=a;if(o==='n')return l;if(o==='v')return l==='pi'?Math.PI:l==='e'?Math.E:x;let v=ev(l,x),w=r?ev(r,x):0;switch(o){case '+':return v+w;case '-':return v-w;case '*':return v*w;case '/':return v/w;case '^':return v**w;case 'neg':return -v;case 'ln':return Math.log(v);case 'log':return Math.log10(v);default:return Math[o](v)}}
+function simpl(a){let [o,l,r]=a;if(o==='n'||o==='v')return a;l=simpl(l);if(r)r=simpl(r);if(l[0]==='n'&&(!r||r[0]==='n')){try{let v=ev([o,l,r],0);if(Number.isFinite(v))return N(v)}catch{}}
+let is=(v,n)=>v&&v[0]==='n'&&v[1]===n;
+if(o==='+'||o==='-'){if(is(r,0))return l;if(o==='+'&&is(l,0))return r}
+if(o==='*'){if(is(l,0)||is(r,0))return N(0);if(is(l,1))return r;if(is(r,1))return l}
+if(o==='/'){if(is(r,1))return l}
+if(o==='^'){if(is(r,0))return N(1);if(is(r,1))return l}
+return r?[o,l,r]:[o,l]}
+function diff(a){let [o,l,r]=a,d=diff;if(o==='n')return N(0);if(o==='v')return N(l==='x'?1:0);if(o==='+'||o==='-')return [o,d(l),d(r)];if(o==='neg')return ['neg',d(l)];if(o==='*')return ['+',['*',d(l),r],['*',l,d(r)]];if(o==='/')return ['/', ['-',['*',d(l),r],['*',l,d(r)]],['^',r,N(2)]];if(o==='^'&&r[0]==='n')return ['*',['*',r,['^',l,N(r[1]-1)]],d(l)];
+let outer={sin:['cos',l],cos:['neg',['sin',l]],exp:['exp',l],ln:['/',N(1),l],sqrt:['/',N(1),['*',N(2),['sqrt',l]]],tan:['/',N(1),['^',['cos',l],N(2)]]}[o];if(!outer)throw Error('Derivative unsupported for this expression');return ['*',outer,d(l)]}
+function integ(a){let [o,l,r]=a;if(o==='n')return ['*',a,X];if(o==='v'&&l==='x')return ['/', ['^',X,N(2)],N(2)];if(o==='^'&&fmt(l)==='x'&&r[0]==='n'&&r[1]!==-1)return ['/', ['^',X,N(r[1]+1)],N(r[1]+1)];if(o==='+'||o==='-')return [o,integ(l),integ(r)];if(o==='*'&&l[0]==='n')return ['*',l,integ(r)];if(o==='sin'&&fmt(l)==='x')return ['neg',['cos',X]];if(o==='cos'&&fmt(l)==='x')return ['sin',X];throw Error('Integration supports polynomials, sin(x), cos(x)')}
+function fmt(a){let [o,l,r]=a;if(o==='n'||o==='v')return String(l);if(o==='neg')return '(-'+fmt(l)+')';if(r)return '('+fmt(l)+' '+o+' '+fmt(r)+')';return o+'('+fmt(l)+')'}
+function matrix(op){try{let a=JSON.parse($('ma').value),b=JSON.parse($('mb').value);const valid=m=>Array.isArray(m)&&m.length&&m.every(r=>Array.isArray(r)&&r.length===m[0].length&&r.every(Number.isFinite));if(!valid(a)||(['Multiply','Add'].includes(op)&&!valid(b)))throw Error('Use rectangular numeric arrays');let v;if(op==='Add'){if(a.length!==b.length||a[0].length!==b[0].length)throw Error('Dimensions must match');v=a.map((r,i)=>r.map((x,j)=>x+b[i][j]))}else if(op==='Multiply'){if(a[0].length!==b.length)throw Error('Incompatible dimensions');v=a.map(r=>b[0].map((_,j)=>r.reduce((s,x,k)=>s+x*b[k][j],0)))}else{if(a.length!==2||a[0].length!==2)throw Error('Determinant and inverse require 2×2');let [[p,q],[r,s]]=a,d=p*s-q*r;if(op==='Determinant')v=d;else{if(!d)throw Error('Singular matrix');v=[[s/d,-q/d],[-r/d,p/d]]}}answer=JSON.stringify(v);expr=op+' '+JSON.stringify(a)+(['Multiply','Add'].includes(op)?' and '+JSON.stringify(b):'');$('expr').value=expr;$('result').textContent=answer;record(expr,answer)}catch(e){toast(e.message)}}
+function voice(){let target=$('question');let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Speech recognition is unavailable in this browser');let r=new SR();r.lang='en-US';r.onstart=()=>toast('Listening…');r.onresult=e=>{target.value=e.results[0][0].transcript};r.onerror=()=>toast('Microphone unavailable or permission denied');try{r.start()}catch{toast('Could not start microphone')}}
+const templates={
+Python:{
+Fibonacci:'def fibonacci(n):\n    if n < 0:\n        raise ValueError("n must be nonnegative")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a',
+LCM:'from math import gcd\n\ndef lcm(a, b):\n    return abs(a // gcd(a, b) * b) if a and b else 0',
+Factorial:'def factorial(n):\n    if n < 0:\n        raise ValueError("n must be nonnegative")\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result'},
+JavaScript:{
+Fibonacci:'function fibonacci(n) {\n  if (!Number.isSafeInteger(n) || n < 0) throw Error("Invalid n");\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}',
+LCM:'function lcm(a, b) {\n  let x = Math.abs(a), y = Math.abs(b);\n  while (y) [x, y] = [y, x % y];\n  return x ? Math.abs(a / x * b) : 0;\n}',
+Factorial:'function factorial(n) {\n  if (!Number.isSafeInteger(n) || n < 0) throw Error("Invalid n");\n  let result = 1;\n  for (let i = 2; i <= n; i++) result *= i;\n  return result;\n}'},
+'C++':{
+Fibonacci:'#include <cstdint>\n\nstd::uint64_t fibonacci(unsigned n) {\n  std::uint64_t a = 0, b = 1;\n  for (unsigned i = 0; i < n; ++i) {\n    auto next = a + b;\n    a = b; b = next;\n  }\n  return a;\n}',
+LCM:'#include <numeric>\n#include <cstdlib>\n\nlong long lcm_value(long long a, long long b) {\n  if (!a || !b) return 0;\n  return std::abs(a / std::gcd(a, b) * b);\n}',
+Factorial:'unsigned long long factorial(unsigned n) {\n  unsigned long long result = 1;\n  for (unsigned i = 2; i <= n; ++i) result *= i;\n  return result;\n}'},
+Java:{
+Fibonacci:'static long fibonacci(int n) {\n  if (n < 0) throw new IllegalArgumentException();\n  long a = 0, b = 1;\n  for (int i = 0; i < n; i++) {\n    long next = a + b; a = b; b = next;\n  }\n  return a;\n}',
+LCM:'static long lcm(long a, long b) {\n  long x = Math.abs(a), y = Math.abs(b);\n  while (y != 0) { long t = x % y; x = y; y = t; }\n  return x == 0 ? 0 : Math.abs(a / x * b);\n}',
+Factorial:'static long factorial(int n) {\n  if (n < 0) throw new IllegalArgumentException();\n  long result = 1;\n  for (int i = 2; i <= n; i++) result *= i;\n  return result;\n}'}
+};
+function translate(a){let [o,l,r]=a;let prefix={Python:'math.',JavaScript:'Math.',Java:'Math.','C++':'std::'}[lang];if(o==='n')return ['Java','C++'].includes(lang)&&/^[0-9]+$/.test(String(l))?l+'.0':String(l);if(o==='v')return l==='x'?'x':l==='pi'?({Python:'math.pi',JavaScript:'Math.PI',Java:'Math.PI','C++':'std::acos(-1)'})[lang]:({Python:'math.e',JavaScript:'Math.E',Java:'Math.E','C++':'std::exp(1.0)'})[lang];if(o==='neg')return '(-'+translate(l)+')';if(o==='^')return lang==='Python'?'('+translate(l)+' ** '+translate(r)+')':prefix+'pow('+translate(l)+', '+translate(r)+')';if(r)return '('+translate(l)+' '+o+' '+translate(r)+')';let fn=o==='ln'?'log':o==='log'?'log10':o;if(o==='abs'&&lang==='Python')return 'abs('+translate(l)+')';return prefix+fn+'('+translate(l)+')'}
+function polynomial(a){
+let [o,l,r]=a;if(o==='n')return [l];if(o==='v')return l==='x'?[0,1]:[ev(a,0)];
+if(o==='neg')return polynomial(l).map(n=>-n);
+let p=polynomial(l),q=r?polynomial(r):null;
+if(o==='+'||o==='-'){let n=Math.max(p.length,q.length);return Array.from({length:n},(_,i)=>(p[i]||0)+(o==='+'?1:-1)*(q[i]||0))}
+if(o==='*'){if(p.length+q.length>12)throw Error('Degree too high');let out=Array(p.length+q.length-1).fill(0);p.forEach((x,i)=>q.forEach((y,j)=>out[i+j]+=x*y));return out}
+if(o==='/'&&q.length===1&&q[0])return p.map(x=>x/q[0]);
+if(o==='^'&&q.length===1&&Number.isInteger(q[0])&&q[0]>=0&&q[0]<=8){let out=[1];for(let k=0;k<q[0];k++){if(out.length+p.length>12)throw Error('Degree too high');let t=Array(out.length+p.length-1).fill(0);out.forEach((x,i)=>p.forEach((y,j)=>t[i+j]+=x*y));out=t}return out}
+throw Error('Use a polynomial equation')}
+function equation(raw){let sides=raw.split('=');if(sides.length!==2)throw Error('Use an equation with one =');let p=polynomial(['-',parse(sides[0]),parse(sides[1])]);while(p.length>1&&Math.abs(p.at(-1))<1e-12)p.pop();if(p.length===1)return p[0]?'No solution':'All real x';if(p.length===2)return 'x = '+pretty(-p[0]/p[1]);if(p.length===3){let [c,b,a]=p,d=b*b-4*a*c;if(d<0)return 'No real solutions';return 'x = '+pretty((-b+Math.sqrt(d))/(2*a))+' or '+pretty((-b-Math.sqrt(d))/(2*a))}throw Error('Equation solver supports degree 2 or less')}
+function plot(){
+try{let a=parse(expr);let canvas=document.createElement('canvas');canvas.width=600;canvas.height=260;canvas.style.cssText='width:100%;height:auto;background:#f8f7ff;border-radius:12px;margin-top:12px';let old=$('plotcanvas');if(old)old.remove();canvas.id='plotcanvas';$('keyarea').appendChild(canvas);let c=canvas.getContext('2d'),w=600,h=260,scale=22;c.strokeStyle='#e1def1';c.lineWidth=1;for(let x=w/2%scale;x<w;x+=scale){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let y=h/2%scale;y<h;y+=scale){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}c.strokeStyle='#77718d';c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.moveTo(w/2,0);c.lineTo(w/2,h);c.stroke();c.strokeStyle='#6551d9';c.lineWidth=2.5;c.beginPath();let prev=null;for(let px=0;px<w;px++){let y=h/2-ev(a,(px-w/2)/scale)*scale;if(!Number.isFinite(y)||Math.abs(y)>h*4){prev=null;continue}if(prev===null||Math.abs(y-prev)>h)c.moveTo(px,y);else c.lineTo(px,y);prev=y}c.stroke()}catch(e){toast(e.message)}}
+
+
+
+// The search index describes the resource. Only the selected entry is displayed.
+const topics=[
+['taylor','Taylor’s theorem','Calculus','∑',0,'taylor series approximation expansion remainder polynomial maclaurin','A Taylor polynomial uses the value and derivatives of a function at a point a to approximate nearby values. If f has n + 1 continuous derivatives between a and x, the error has the Lagrange form below.','Pₙ(x) = ∑ₖ₌₀ⁿ f⁽ᵏ⁾(a)(x − a)ᵏ / k!\nf(x) − Pₙ(x) = f⁽ⁿ⁺¹⁾(ξ)(x − a)ⁿ⁺¹ / (n + 1)!','For eˣ around 0, every derivative at 0 is 1. At x = 0.1 the quadratic approximation gives 1 + 0.1 + 0.005 = 1.105. The remainder uses a point ξ between 0 and 0.1.','maclaurin lagrange'],
+['lagrange','Lagrange’s mean value theorem','Calculus','f′',1,'lmvt mvt mean slope tangent derivative lagranges','If f is continuous on [a, b] and differentiable on (a, b), with a < b, there is at least one point c between a and b where the tangent slope equals the average slope.','f′(c) = (f(b) − f(a)) / (b − a)','Take f(x) = x² on [0, 2]. The average slope is (4 − 0) / 2 = 2. Solving 2c = 2 gives c = 1.','rolle derivatives'],
+['eigen','Eigenvalues and eigenvectors','Linear algebra','λ',2,'matrix matrices characteristic equation eigen vector value','A square matrix A maps a nonzero eigenvector v to a scalar multiple of itself. Solve the characteristic equation for the possible scale factors λ, then find nonzero solutions of (A − λI)v = 0.','Av = λv      •      det(A − λI) = 0','For A = diag(2, 3), the characteristic equation is (2 − λ)(3 − λ) = 0. The corresponding eigenvectors include (1, 0) and (0, 1), respectively.','det rank'],
+['parts','Integration by parts','Calculus','∫',3,'integrals antiderivative product rule ilate','Split the integrand into a factor u that gets simpler when differentiated and a factor dv that is easy to integrate. This follows from integrating the product rule.','∫ u dv = uv − ∫ v du','For ∫ x eˣ dx, take u = x and dv = eˣ dx. Then du = dx and v = eˣ, so the answer is x eˣ − eˣ + C.','fundamental product'],
+['bayes','Bayes’ theorem','Probability','P',4,'bayes rule conditional posterior statistics','Use new evidence B to update the probability of A. This formula requires P(B) > 0.','P(A | B) = P(B | A) P(A) / P(B)','If P(A) = 0.2, P(B | A) = 0.6 and P(B) = 0.3, then P(A | B) = 0.12 / 0.3 = 0.4.','conditional binomial'],
+['quadratic','Quadratic formula','Algebra','x²',5,'roots parabola equations discriminant polynomial','For a quadratic ax² + bx + c = 0 with a ≠ 0, the discriminant b² − 4ac determines the number of distinct real roots. Positive gives two, zero gives one and negative gives none.','x = (−b ± √(b² − 4ac)) / (2a)','For x² − 5x + 6 = 0, the discriminant is 25 − 24 = 1. The roots are (5 ± 1) / 2, or 2 and 3.','binomial logs'],
+['rolle','Rolle’s theorem','Calculus','f′',1,'rolles zero derivative stationary point mean value','A function continuous on [a, b] and differentiable on (a, b) with equal endpoint values has a horizontal tangent somewhere inside.','f(a) = f(b)   ⇒   f′(c) = 0 for some c ∈ (a, b)','For f(x) = x² − 1 on [−1, 1], both endpoints give 0. The derivative 2x vanishes at x = 0.','lagrange derivatives'],
+['maclaurin','Maclaurin series','Calculus','∑',0,'taylor expansion polynomial power series','A Maclaurin series is a Taylor series centered at zero. It represents f where the Taylor remainder tends to zero.','f(x) = f(0) + f′(0)x + f″(0)x²/2! + …','For sin x the nonzero terms begin x − x³/6 + x⁵/120. The cubic approximation at 0.1 radians gives about 0.0998333.','taylor limits'],
+['rank','Rank–nullity theorem','Linear algebra','A',2,'kernel dimension matrices linear map','For a linear map T on a finite-dimensional domain V, the dimensions of the image and kernel add up to the dimension of V.','dim V = rank T + nullity T','A matrix with 5 columns and 3 pivots has rank 3 and nullity 2.','eigen det'],
+['fundamental','Fundamental theorem of calculus','Calculus','∫',3,'ftc integrals derivative definite integration','If f is continuous on [a, b], accumulating area from a gives an antiderivative. Any antiderivative F can be used to evaluate the definite integral.','∫ₐᵇ f(x) dx = F(b) − F(a)     where F′ = f','For f(x) = 2x, use F(x) = x². The integral from 1 to 3 is 9 − 1 = 8.','parts derivatives'],
+['det','Matrix determinant','Linear algebra','det',2,'matrices inverse singular 2x2','The determinant of a square matrix measures signed volume scaling. A square matrix has an inverse precisely when its determinant is nonzero.','det [[a, b], [c, d]] = ad − bc','For [[1, 2], [3, 4]], the determinant is 4 − 6 = −2. The inverse exists.','eigen rank'],
+['product','Product rule','Calculus','uv',1,'derivatives differentiation multiplication','Differentiate one factor at a time, leaving the other unchanged, and add the two products.','(uv)′ = u′v + uv′','For x² sin x, the derivative is 2x sin x + x² cos x.','chain parts'],
+['chain','Chain rule','Calculus','f′',1,'derivatives differentiation composition composite function','For a composite function, evaluate the derivative of the outer function at the inner function and multiply by the derivative of the inner function.','(f(g(x)))′ = f′(g(x)) g′(x)','For sin(x²), the outer derivative gives cos(x²). Multiply by 2x to obtain 2x cos(x²).','product derivatives'],
+['derivatives','Derivatives and the power rule','Calculus','dx',1,'differentiation gradient slope functions','The derivative measures instantaneous rate of change. In the power rule, bring down the exponent and reduce the power by one, where the derivative exists.','d(xⁿ)/dx = n xⁿ⁻¹','The derivative of 3x⁴ is 3 × 4x³ = 12x³. At x = 2 the slope is 96.','chain product'],
+['limits','Limits and continuity','Calculus','lim',0,'approach function continuous','A two-sided limit exists when both one-sided limits agree. For continuity at a, this common value must equal f(a).','limₓ→ₐ f(x) = f(a)    for f continuous at a','For x ≠ 1, (x² − 1)/(x − 1) = x + 1. The limit at 1 is 2 even though the original expression is undefined there.','hospital derivatives'],
+['hospital','L’Hôpital’s rule','Calculus','lim',0,'lhopital l hospital limit indeterminate','For a 0/0 or ∞/∞ form, suppose both functions are differentiable near the limit point, except possibly there, and g′ is nonzero nearby. If the derivative ratio has a limit, it gives the original limit.','lim f(x)/g(x) = lim f′(x)/g′(x)','As x tends to 0, sin x / x has form 0/0. The derivative ratio is cos x / 1, so the limit is 1.','limits derivatives'],
+['conditional','Conditional probability','Probability','P',4,'events independent statistics','Restrict the sample space to event B. Divide the probability that A and B both occur by the probability of B, assuming P(B) > 0.','P(A | B) = P(A ∩ B) / P(B)','On a fair die, given an even outcome, the possibilities are 2, 4 and 6. The probability of a 6 is 1/3.','bayes binomial'],
+['binomial','Binomial theorem','Algebra','aⁿ',5,'combination expansion coefficients pascal triangle','Expand a sum raised to a nonnegative integer power n. The coefficient of aⁿ⁻ᵏbᵏ counts ways of choosing k factors to contribute b.','(a + b)ⁿ = ∑ₖ₌₀ⁿ C(n, k) aⁿ⁻ᵏ bᵏ','For n = 3 the coefficients are 1, 3, 3, 1, giving a³ + 3a²b + 3ab² + b³.','quadratic taylor'],
+['logs','Logarithm rules','Algebra','log',5,'log natural ln exponential functions','For positive arguments and a fixed positive base other than 1, logarithms turn products into sums and powers into factors.','log(xy) = log x + log y\nlog(xʳ) = r log x','In base 10, log(100 × 10) = 2 + 1 = 3.','quadratic derivatives'],
+['trig','Trigonometric identities','Trigonometry','sin',1,'sine cosine tangent trigonometry pythagorean','On the unit circle the coordinates are cos θ and sin θ. The Pythagorean theorem gives their sum of squares.','sin²θ + cos²θ = 1     •     tan θ = sin θ / cos θ when cos θ ≠ 0','If sin θ = 3/5 and θ is acute, cos θ = √(1 − 9/25) = 4/5.','limits derivatives']
+].map(([id,title,topic,mark,tone,aliases,body,formula,example,links])=>({id,title,topic,mark,tone,aliases,body,formula,example,links}))
+const algorithms=[
+['Fibonacci','Fibonacci sequence','Sequences','Fₙ',0,'fib fibonacci series fibonnaci recursion','Start with 0 and 1. Add consecutive terms to get the next one. The index starts at zero.','n = 10 gives 55','O(n)','Factorial Power'],
+['LCM','Least common multiple (LCM)','Number theory','ab',1,'lcm lowest common multiple','Divide one number by the GCD before multiplying by the other. If either input is zero, return zero.','12 and 18 give 36','O(log min(a, b)) for positive inputs','GCD Prime'],
+['GCD','Greatest common divisor (GCD)','Number theory','%',2,'highest common factor hcf euclid euclidean gcd','Repeatedly replace the pair with the second number and the remainder. Stop when the remainder is zero.','48 and 18 give 6','O(log min(a, b)) for positive inputs','LCM Prime'],
+['Factorial','Factorial','Combinatorics','n!',3,'product permutation n factorial','Multiply the integers from 2 through n. For 0 and 1 the empty product is 1.','5! = 120','O(n)','Fibonacci Power'],
+['Prime','Prime number check','Number theory','p',4,'primality isprime trial division','Test possible divisors up to the square root of n. A composite number always has a factor in this range.','29 is prime, 21 is composite','O(√n)','GCD LCM'],
+['Binary','Binary search','Searching','01',5,'binary search sorted array bisection','Start with an ascending sorted array. Compare the middle element and discard the half that cannot contain the target. Return −1 if absent.','Searching [2, 4, 8] for 8 gives index 2','O(log n)','Linear Bubble'],
+['Linear','Linear search','Searching','i',5,'array sequential find','Check each element in order and return the first matching index, or −1.','Searching [8, 1, 4] for 1 gives index 1','O(n)','Binary Bubble'],
+['Bubble','Bubble sort','Sorting','aᵢ',0,'sorting array swap ascending','Compare adjacent elements and swap them if they are out of order. The largest remaining element moves to the end of each pass. This modifies the array in place.','[4, 2, 3] becomes [2, 3, 4]','O(n²)','Insertion Binary'],
+['Insertion','Insertion sort','Sorting','aᵢ',2,'sorting array ascending','Build a sorted prefix by inserting each new element into its correct position. The array is modified in place.','[7, 4, 1] becomes [1, 4, 7]','O(n²) worst case','Bubble Binary'],
+['Power','Integer power','Arithmetic','xⁿ',3,'exponent exponentiation repeated multiplication','Multiply a running product by x exactly n times for a nonnegative integer exponent.','2 raised to 8 gives 256','O(n)','Factorial Fibonacci'],
+['Sum','Sum of digits','Arithmetic','∑',0,'digit sum decimal','Accumulate the last digit and remove it by integer division. Use a nonnegative integer.','1234 gives 10','O(log n) for n > 1','Reverse Power'],
+['Reverse','Reverse an integer','Arithmetic','21',1,'digits reverse number palindrome','Extract each last digit and append it to the result. Use nonnegative integers.','1230 gives 321','O(log n) for n > 1','Sum Power']
+].map(([id,title,topic,mark,tone,aliases,body,example,time,links])=>({id,title,topic,mark,tone,aliases,body,example,time,links}))
+const extraCode={
+GCD:['def gcd(a, b):\n    a, b = abs(a), abs(b)\n    while b:\n        a, b = b, a % b\n    return a','gcd','a, b','while (b != 0) {\n    @ t = a % b;\n    a = b;\n    b = t;\n  }\n  return a < 0 ? -a : a;'],
+Power:['def power(x, n):\n    if n < 0:\n        raise ValueError("Use a nonnegative exponent")\n    result = 1\n    for _ in range(n):\n        result *= x\n    return result','power','x, n','@ result = 1;\n  for (@ i = 0; i < n; i++) result *= x;\n  return result;'],
+Prime:['def is_prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True','isPrime','n','if (n < 2) return false;\n  for (@ i = 2; i <= n / i; i++) {\n    if (n % i == 0) return false;\n  }\n  return true;'],
+Sum:['def digit_sum(n):\n    result = 0\n    while n > 0:\n        result += n % 10\n        n //= 10\n    return result','digitSum','n','@ result = 0;\n  while (n > 0) {\n    result += n % 10;\n    n = n / 10;\n  }\n  return result;'],
+Reverse:['def reverse_integer(n):\n    result = 0\n    while n > 0:\n        result = 10 * result + n % 10\n        n //= 10\n    return result','reverseInteger','n','@ result = 0;\n  while (n > 0) {\n    result = result * 10 + n % 10;\n    n = n / 10;\n  }\n  return result;'],
+Binary:['def binary_search(a, target):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1','binarySearch','array','@ lo = 0, hi = SIZE - 1;\n  while (lo <= hi) {\n    @ mid = lo + (hi - lo) / 2;\n    if (a[mid] == target) return mid;\n    if (a[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return -1;'],
+Linear:['def linear_search(a, target):\n    for i, value in enumerate(a):\n        if value == target:\n            return i\n    return -1','linearSearch','array','for (@ i = 0; i < SIZE; i++) {\n    if (a[i] == target) return i;\n  }\n  return -1;'],
+Bubble:['def bubble_sort(a):\n    for end in range(len(a) - 1, 0, -1):\n        for i in range(end):\n            if a[i] > a[i + 1]:\n                a[i], a[i + 1] = a[i + 1], a[i]','bubbleSort','array','for (@ end = SIZE - 1; end > 0; end--) {\n    for (@ i = 0; i < end; i++) {\n      if (a[i] > a[i + 1]) {\n        @ t = a[i];\n        a[i] = a[i + 1];\n        a[i + 1] = t;\n      }\n    }\n  }'],
+Insertion:['def insertion_sort(a):\n    for i in range(1, len(a)):\n        value = a[i]\n        j = i\n        while j > 0 and a[j - 1] > value:\n            a[j] = a[j - 1]\n            j -= 1\n        a[j] = value','insertionSort','array','for (@ i = 1; i < SIZE; i++) {\n    @ value = a[i], j = i;\n    while (j > 0 && a[j - 1] > value) {\n      a[j] = a[j - 1];\n      j--;\n    }\n    a[j] = value;\n  }']
+}
+function snippet(id,l){
+ if(templates[l][id])return templates[l][id]
+ let [py,name,args,body]=extraCode[id]
+ if(l==='Python')return py
+ const js=l==='JavaScript',cpp=l==='C++',array=args==='array',sort=name.endsWith('Sort')
+ const t=js?'let':array?'int':cpp?'long long':'long'
+ let ret=sort?'void':id==='Prime'?(cpp?'bool':'boolean'):t
+ let params=array?(js?'a':cpp?'std::vector<int>& a':'int[] a')+(sort?'':js?', target':', int target'):args.split(', ').map(x=>js?x:t+' '+x).join(', ')
+ let prefix=js?'function ':cpp?(array?'#include <vector>\n\n':'')+ret+' ':'static '+ret+' '
+ body=body.replaceAll('@',t).replace('SIZE',cpp?'static_cast<int>(a.size())':'a.length')
+ if(js)body=body.replace('n = n / 10','n = Math.floor(n / 10)').replace('lo + (hi - lo) / 2','lo + Math.floor((hi - lo) / 2)')
+ return prefix+name+'('+params+') {\n  '+body+'\n}'
+}
+
+Object.assign(paths,{
+ notes:'<path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8v3H8zM8 13h.2m3.8 0h.2m3.8 0v5M8 17.5h.2m3.8 0h.2"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ moon:'<path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ star:'<path d="m12 2.5 3 6.2 6.9 1-5 4.8 1.2 6.8L12 18l-6.1 3.3L7 14.5 2.1 9.7l6.9-1Z"/>',
+ popular:'<path d="M12 22a8 8 0 0 0 8-8c0-5-4-9-9-12 1 4-.5 6-2.5 8Q7 9 6 7q-2 3-2 7a8 8 0 0 0 8 8Z"/><path d="M12 22a3.5 3.5 0 0 0 3.5-3.5q0-3-3.5-6-3.5 4-3.5 6A3.5 3.5 0 0 0 12 22Z"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6v6h6M8 12h8m-8 4h7"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',save:'<path d="M6 3h12v18l-6-4-6 4Z"/>'
+})
+const modal=$('modal'), main=$('content')
+let page='notes', lang=read('cb-lang','Python'), dark=read('cb-dark',false)
+let notes=read('cb-notes',[]),history=read('cb-history',[]),stars=read('cb-stars-v2',{})
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8)
+notes.forEach(n=>{if(!n.id)n.id='mine-'+uid()})
+if(notes.length)save('cb-notes',notes)
+if(!Object.keys(templates).includes(lang))lang='Python'
+const views={notes:{tab:'Popular'},code:{tab:'Popular'}}
+const pages=[['calc','Calculator'],['notes','Math Notes'],['code','Code Studio'],['library','Library']]
+const bind=(selector,fn,root=document)=>root.querySelectorAll(selector).forEach(b=>b.onclick=()=>fn(b))
+const ib=(id,label,i)=>`<button class="icon" id="${id}" title="${label}" aria-label="${label}">${icon(i)}</button>`
+const select=(id,items,current,label)=>`<span class="langwrap"><select id="${id}" aria-label="${label}">${items.map(v=>`<option ${v===current?'selected':''}>${v}</option>`).join('')}</select>${icon('down')}</span>`
+function theme(){document.body.classList.toggle('dark',dark);$('theme').innerHTML=icon(dark?'sun':'moon')}
+$('theme').onclick=()=>{dark=!dark;theme();save('cb-dark',dark)}
+$('historyBtn').innerHTML=icon('hist')
+$('historyBtn').onclick=showHistory
+function popup(title,html){
+ modal.innerHTML=`<div class="between"><h2>${esc(title)}</h2>${ib('dismiss','Close','close')}</div>${html}`
+ $('dismiss').onclick=()=>modal.close()
+ if(!modal.open)modal.showModal()
+}
+function go(key){
+ page=key
+ main.classList.toggle('reading',false)
+ $('nav').innerHTML=pages.map(([id,name])=>`<button class="${id===page?'active':''}" ${id===page?'aria-current="page"':''} data-page="${id}">${icon(id)}${name}</button>`).join('')
+ bind('[data-page]',b=>go(b.dataset.page))
+ document.title=pages.find(p=>p[0]===key)[1]+' · CalcBuddy'
+ if(page==='calc')calculator()
+ else if(page==='library')openLibrary()
+ else libraryPage()
+ window.scrollTo(0,0)
+ if(typeof placeChat==="function")placeChat()
+}
+const isCode=()=>page==='code'
+const view=()=>views[page]
+const personal=()=>notes.map(n=>({...n,mine:true,tone:2,aliases:n.body}))
+const entries=()=>isCode()?algorithms:[...topics,...personal()]
+const starKey=id=>page+'/'+id
+const saved=id=>stars[starKey(id)]
+const bookmarks=()=>Object.entries(stars).filter(([k])=>k.startsWith(page+'/')).map(([,v])=>v).reverse()
+const findItem=id=>saved(id)||entries().find(x=>x.id===id)
+function libraryPage(){
+ const code=isCode()
+ main.innerHTML=`<section class="hero ${code?'code':''}"><div class="heroCopy"><h1>${code?'Code Studio':'Math Notes'}</h1>
+ <p>${code?'Find an algorithm and choose your language.':'Find theorems, formulas, and concepts.'}</p>
+ <div class="searchWrap"><div class="search">${icon('search')}
+ <input id="search" type="text" role="combobox" aria-label="${code?'Search algorithms':'Search math notes'}" aria-autocomplete="list" aria-expanded="false" aria-controls="matches" autocomplete="off" placeholder="${code?'Search algorithms, e.g. Fibonacci':'Search topics, e.g. Taylor’s theorem'}">
+ <kbd id="slash">/</kbd>${ib('reset','Clear search','close')}</div>
+ <div id="matches" class="suggestions" role="listbox" hidden></div></div></div>${$('art').innerHTML}</section>
+ <div class="tools"><div id="tabs" class="tabs"></div>${code?select('lang',Object.keys(templates),lang,'Programming language'):'<button class="primary" id="newNote">'+icon('plus')+'New note</button>'}</div>
+ <section id="results" aria-live="polite"></section>`
+ if(code)$('lang').onchange=e=>{
+   lang=e.target.value;save('cb-lang',lang)
+   const x=view().item
+   if(x&&saved(x.id)){saved(x.id).language=lang;save('cb-stars-v2',stars)}
+   const showFormula=$('out')&&!$('out').hidden
+   display()
+   if(showFormula)$('convert').requestSubmit()
+ }
+ else $('newNote').onclick=()=>editNote()
+ setupSearch()
+ display()
+}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9\u0080-\uffff]+/g,' ').trim()}
+function matchesFor(query){
+ const q=norm(query)
+ if(!query.trim())return entries().slice(0,6)
+ if(!q)return []
+ return entries().map(x=>{
+   const t=norm(x.title),meta=norm(x.topic+' '+(x.aliases||'')),all=t+' '+meta
+   let rank=t===q?0:t.startsWith(q)?1:t.includes(q)?2:meta.includes(q)?3:q.split(' ').every(w=>all.includes(w))?4:5
+   if(rank===5&&q.length>=4&&!q.includes(' ')&&all.split(' ').some(w=>w.length>=q.length-1&&[...q].some((_,j)=>w.startsWith(q.slice(0,j)+q.slice(j+1)))))rank=4
+   return {x,rank}
+ }).filter(v=>v.rank<5).sort((a,b)=>a.rank-b.rank).map(v=>v.x)
+}
+function hideMatches(){
+ const list=$('matches')
+ if(!list)return
+ list.hidden=true;$('search').setAttribute('aria-expanded','false');$('search').removeAttribute('aria-activedescendant')
+}
+function resetSearch(){
+ $('search').value='';$('reset').hidden=true;$('slash').hidden=false;hideMatches()
+}
+function setupSearch(){
+ const box=$('search'),list=$('matches')
+ let active=-1,options=[]
+ resetSearch()
+ function highlight(){
+  Array.from(list.children).forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)))
+  if(active>=0){box.setAttribute('aria-activedescendant','match-'+active);list.children[active].scrollIntoView({block:'nearest'})}
+  else box.removeAttribute('aria-activedescendant')
+ }
+ function suggest(){
+  $('reset').hidden=!box.value;$('slash').hidden=!!box.value
+  options=matchesFor(box.value)
+  active=-1
+  list.innerHTML=options.map((x,i)=>`<div role="option" data-option="${i}" id="match-${i}">${icon(saved(x.id)?'star':isCode()?'code':'file')}<span>${esc(x.title)}</span><small>${esc(x.topic)}</small></div>`).join('')||`<p>No matches. Try ${isCode()?'“sort” or “LCM”.':'“calculus” or “matrix”.'}</p>`
+  list.hidden=false;box.setAttribute('aria-expanded','true');highlight()
+  bind('[data-option]',b=>choose(options[+b.dataset.option].id),list)
+ }
+ box.oninput=suggest;box.onfocus=suggest;box.onclick=()=>{if(list.hidden)suggest()}
+ box.onkeydown=e=>{
+  if(e.key==='Escape'){hideMatches();return}
+  if(!['ArrowUp','ArrowDown','Enter'].includes(e.key))return
+  e.preventDefault()
+  if(list.hidden)suggest()
+  if(!options.length)return
+  if(e.key==='Enter')return choose(options[Math.max(0,active)].id)
+  active=e.key==='ArrowDown'?(active+1)%options.length:active<=0?options.length-1:active-1;highlight()
+ }
+ $('reset').onclick=()=>{resetSearch();box.focus()}
+ box.onblur=()=>setTimeout(()=>{if(document.activeElement!==box)hideMatches()},160)
+ list.onmousedown=e=>e.preventDefault()
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!modal.open&&$('search')&&!e.target.matches('input,textarea,select')){e.preventDefault();$('search').focus()}
+})
+function choose(id){
+ const item=findItem(id)
+ if(!item)return
+ if(isCode()&&item.language){lang=item.language;$('lang').value=lang;save('cb-lang',lang)}
+ if(view().tab==='Formula')view().tab='Popular'
+ view().item=item;resetSearch();$('search').blur();display()
+ window.scrollTo(0,0)
+}
+function glyph(x){return `<span aria-hidden="true" class="glyph gly${x.tone} ${x.mark?.length>2?'wide':''}">${x.mine?icon('file'):esc(x.mark)}</span>`}
+function starButton(x){
+ const active=!!saved(x.id),label=(active?'Unstar ':'Star ')+esc(x.title)
+ return `<button class="star icon ${active?'on':''}" data-star="${esc(x.id)}" aria-label="${label}" title="${label}" aria-pressed="${active}">${icon('star')}</button>`
+}
+function cards(items){
+ return '<div class="grid">'+items.map(x=>`<article class="entry"><button class="open" data-open="${esc(x.id)}">${glyph(x)}<span><strong>${esc(x.title)}</strong><small>${esc(x.topic)}${isCode()&&view().tab==='Starred'&&x.language?' · '+esc(x.language):''}</small></span></button>${starButton(x)}</article>`).join('')+'</div>'
+}
+function display(){
+ const {tab,item}=view(),code=isCode()
+ main.classList.toggle('reading',!!item)
+ const tabs=[['Popular','popular'],['Starred','star'],code?['Formula','code']:['My notes','file']]
+ $('tabs').innerHTML=tabs.map(([label,i])=>`<button data-tab="${label}" class="${label===tab?'active':''}" aria-pressed="${label===tab}">${icon(i)}${label}</button>`).join('')
+ bind('[data-tab]',b=>{view().item=null;view().tab=b.dataset.tab;resetSearch();display()})
+ let html
+ if(item)html=detail(item)
+ else if(tab==='Formula')html=formulaUI()
+ else{
+   let rows=tab==='Starred'?bookmarks():tab==='Popular'?entries().slice(0,6):personal().reverse()
+   html=rows.length?cards(rows):`<div class="panel empty">${icon(tab==='Starred'?'star':'file')}<h3>${tab==='Starred'?'Nothing starred yet':'Your notebook is empty'}</h3><p class="sub">${tab==='Starred'?'Tap the star beside '+(code?'an algorithm':'a note')+' to save it here on this device.':'Use New note or save a calculation to start.'}</p></div>`
+ }
+ $('results').innerHTML=html
+ if($('convert'))bindFormula()
+ if($('copycode'))$('copycode').onclick=()=>copy($('codeout').textContent)
+ if($('edit'))$('edit').onclick=()=>editNote(item)
+ if($('remove'))$('remove').onclick=()=>removeNote(item)
+ if($('leave'))$('leave').onclick=()=>{view().item=null;display();window.scrollTo(0,0)}
+ bind('[data-open]',b=>choose(b.dataset.open))
+ bind('[data-star]',b=>{
+   let id=b.dataset.star,key=starKey(id),x=findItem(id)
+   if(saved(id)){delete stars[key];toast('Removed from Starred')}
+   else{
+     stars[key]=code?{...x,language:lang,code:Object.fromEntries(Object.keys(templates).map(l=>[l,snippet(id,l)]))}:{...x}
+     toast('Starred on this device')
+   }
+   save('cb-stars-v2',stars)
+   if(item?.id===id)view().item=findItem(id)
+   display()
+   Array.from(document.querySelectorAll('[data-star]')).find(el=>el.dataset.star===id)?.focus({preventScroll:true})
+ })
+}
+function detail(x){
+ const code=isCode()
+ const related=x.links?x.links.split(' ').map(findItem).filter(Boolean):topics.filter(n=>norm(n.topic)===norm(x.topic)).slice(0,2)
+ let content=`<p>${esc(x.body)}</p>`
+ if(code){
+   let text=x.code?.[lang]||snippet(x.id,lang)
+   content+=`<pre><code id="codeout">${esc(text).replace(/\b(def|return|let|function|while|if|else|for|in|int|static|double|unsigned|long|void|bool|boolean|from|import|throw|raise|auto)\b/g,'<b>$1</b>')}</code></pre>
+   <div class="between"><button class="secondary" id="copycode">${icon('copy')}Copy code</button><small>${lang} · ${esc(x.time)}</small></div>
+   <small>Use inputs and results within the language’s numeric range.${lang==='Java'?' Place the method inside a class.':''}</small>`
+ }else if(x.formula)content+='<div class="formula">'+esc(x.formula)+'</div>'
+ if(x.example)content+='<h3>Example</h3><p>'+esc(x.example)+'</p>'
+ if(x.mine)content+='<div class="row related"><button id="edit" class="secondary">Edit note</button><button id="remove" class="secondary">Delete</button></div>'
+ return `<article class="panel detail"><div class="between"><div class="line">${glyph(x)}<div><div class="label">${esc(x.topic)}</div><h2>${esc(x.title)}</h2></div></div><div class="actions">${starButton(x)}${ib('leave','Close details','close')}</div></div>${content}</article>`+(related.length?'<h3 class="related">Related '+(code?'algorithms':'notes')+'</h3>'+cards(related):'')
+}
+function editNote(x={}){
+ popup(x.id?'Edit note':'New note',`<form id="editor">
+ <label>Title<input required id="ntitle" maxlength="140" value="${esc(x.title||'')}" placeholder="Integration by parts"></label>
+ <label>Subject<input id="subject" maxlength="60" value="${esc(x.topic||'')}" placeholder="Calculus"></label>
+ <label>Notes<textarea id="body" required rows="6" placeholder="Write a formula or worked example…">${esc(x.body||'')}</textarea></label>
+ <button class="primary">Save note</button></form>`)
+ $('editor').onsubmit=e=>{
+   e.preventDefault()
+   let row={id:x.id||'mine-'+uid(),title:$('ntitle').value.trim(),topic:$('subject').value.trim()||'Personal',body:$('body').value.trim()}
+   if(!row.body||!row.title){$('ntitle').value=row.title;$('body').value=row.body;$('editor').reportValidity();return}
+   if(x.id)notes=notes.map(n=>n.id===x.id?row:n);else notes.push(row)
+   if(saved(row.id)){stars[starKey(row.id)]=personal().find(n=>n.id===row.id);save('cb-stars-v2',stars)}
+   save('cb-notes',notes);modal.close();view().tab='My notes';choose(row.id)
+ }
+}
+function removeNote(x){
+ popup('Delete this note?',`<p>${esc(x.title)}</p><br><button class="primary" id="confirmDelete">Delete note</button>`)
+ $('confirmDelete').onclick=()=>{
+   notes=notes.filter(n=>n.id!==x.id);delete stars[starKey(x.id)]
+   save('cb-notes',notes);save('cb-stars-v2',stars);modal.close();view().item=null;display()
+ }
+}
+let formula='x^2 + sin(x)'
+function formulaUI(){return `<form class="panel" id="convert"><label>Expression in x<input id="formula" value="${esc(formula)}" required></label><button class="primary">Convert to ${lang}</button><pre hidden id="out"></pre><button class="secondary" type="button" id="copyout" hidden>${icon('copy')}Copy code</button></form>`}
+function bindFormula(){
+ $('formula').oninput=e=>{formula=e.target.value;$('out').hidden=$('copyout').hidden=true}
+ $('convert').onsubmit=e=>{
+  e.preventDefault()
+  try{const f=translate(parse(formula))
+   $('out').textContent=lang==='Python'?'import math\n\ndef f(x):\n    return '+f:lang==='JavaScript'?'function f(x) {\n  return '+f+';\n}':lang==='Java'?'static double f(double x) {\n  return '+f+';\n}':'#include <cmath>\n\ndouble f(double x) {\n  return '+f+';\n}'
+   $('out').hidden=$('copyout').hidden=false
+  }catch(err){toast(err.message)}
+ }
+ $('copyout').onclick=()=>copy($('out').textContent)
+}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);toast('Copied')}
+ catch{const field=document.createElement('textarea');field.value=text;document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();toast(ok?'Copied':'Select the code to copy it manually')}
+}
+
+let mode='Basic',expr='',answer='0',messages=[],last='',done=false
+const mathText=s=>s.toLowerCase().replace(/\bsquared\b/g,'^2').replace(/\bcubed\b/g,'^3').replace(/\bplus\b/g,'+').replace(/\bminus\b/g,'-').replace(/\b(times|multiplied by)\b/g,'*').replace(/\bdivided by\b/g,'/').replace(/\bsine x\b/g,'sin(x)').replace(/\bcosine x\b/g,'cos(x)').trim()
+function calculator(){
+ main.innerHTML=`<div class="calcGrid"><section class="panel"><div class="between"><h1>Calculator</h1>${select('mode',['Basic','Scientific','Calculus','Matrix'],mode,'Calculator mode')}</div>
+ <div class="display"><input id="expr" value="${esc(expr)}" aria-label="Expression" placeholder="Type a calculation" autocomplete="off"><output id="result" aria-live="polite"></output></div>
+ <div id="extra"></div><div class="keys" id="keys"></div><div id="keyarea"></div>
+ <div class="between" style="margin-top:16px"><button id="plot" class="secondary">${icon('graph')}Plot f(x)</button><button class="secondary" id="saveResult">${icon('save')}Save to notes</button></div></section>
+ <div id="chatDock"></div></div>`
+ paint()
+ $('mode').onchange=e=>{mode=e.target.value;calculator()}
+ $('expr').oninput=e=>{expr=e.target.value;done=false;answer='';paint()}
+ $('expr').onkeydown=e=>{if(e.key==='Enter')key('=')}
+ const keys=['AC','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','( )','=']
+ $('keys').innerHTML=keys.map((k,i)=>`<button class="key ${k==='='?'equal':i<3||i%4===3?'op':''}" data-key="${k}" ${k==='⌫'?'aria-label="Backspace"':''}>${k}</button>`).join('')
+ if(mode==='Scientific'||mode==='Calculus'){
+  let funcs=mode==='Scientific'?['sin','cos','tan','π','√','ln','log','^','exp','x','e','Ans']:['x','^','sin','cos','d/dx','∫ dx','Limit','exp']
+  $('extra').innerHTML='<div class="funcs">'+funcs.map(f=>`<button data-key="${f}">${f}</button>`).join('')+'</div><p class="sub">'+(mode==='Scientific'?'Angles are in radians.':'Enter a function, then choose an operation.')+'</p>'
+ }
+ if(mode==='Matrix'){
+  $('keys').hidden=$('plot').hidden=true
+  $('extra').innerHTML='<label>Matrix A<textarea id="ma">[[1, 2], [3, 4]]</textarea></label><label>Matrix B<textarea id="mb">[[2, 0], [1, 2]]</textarea></label><div class="row">'+['Add','Multiply','Determinant','Inverse'].map(s=>`<button class="secondary" data-matrix="${s}">${s}</button>`).join('')+'</div><p class="sub">Determinant and inverse use a 2 × 2 matrix A.</p>'
+  bind('[data-matrix]',b=>{matrix(b.dataset.matrix);paint()})
+ }
+ bind('[data-key]',b=>key(b.dataset.key))
+ $('plot').onclick=plot
+ $('saveResult').onclick=()=>{
+   if(!done||!expr)return toast('Calculate a result first')
+   notes.push({id:'mine-'+uid(),title:expr,body:expr+'\nResult = '+answer,topic:'Calculation'})
+   if(save('cb-notes',notes))toast('Saved in My notes')
+ }
+ if(typeof placeChat==='function')placeChat()
+}
+function paint(){
+ $('result').textContent=answer;$('result').classList.toggle('long',answer.length>13)
+}
+function key(k){
+ let input=$('expr')
+ if(k==='AC'){expr='';answer='0';done=false;$('keyarea').innerHTML=''}
+ else if(k==='⌫'){expr=expr.slice(0,-1);answer='';done=false}
+ else if(['=','d/dx','∫ dx','Limit'].includes(k)){
+  try{
+   if(k==='=')answer=calculate(expr)
+   else if(k==='d/dx')answer=fmt(simpl(diff(parse(expr))))
+   else if(k==='∫ dx')answer=fmt(simpl(integ(parse(expr))))+' + C'
+   else{
+    let raw=prompt('Estimate the limit as x approaches','0')
+    if(raw===null)return
+    const t=Number(raw),a=parse(expr),l=ev(a,t-1e-6),r=ev(a,t+1e-6)
+    if(!raw.trim()||!Number.isFinite(l+r)||Math.abs(l-r)>.001)throw Error('Limit estimate inconclusive')
+    answer='≈ '+pretty((l+r)/2);k='Limit at '+t
+   }
+   record(k==='='?expr:k+' '+expr,answer,expr)
+  }catch(e){toast(e.message);return}
+ }else{
+  if(done&&k!=='Ans'){expr=['+','−','×','÷','^','%'].includes(k)&&Number.isFinite(Number(answer))?answer:''}
+  if(k==='( )')k=(expr.split('(').length>expr.split(')').length&&/[\dπxe%)]$/.test(expr))?')':'('
+  if(k==='Ans'&&!last)return toast('No previous numeric answer')
+  if(k==='Ans')k='('+last+')'
+  if(['sin','cos','tan','ln','log','exp','√'].includes(k))k=(k==='√'?'sqrt':k)+'('
+  expr+=k;done=false;answer=''
+ }
+ input.value=expr;paint()
+}
+function calculate(raw){
+ if(raw.includes('='))return equation(raw)
+ let a=parse(raw)
+ if(/x/.test(raw.replaceAll('exp','')))throw Error('Enter an equation such as x^2 = 9, or use Plot f(x)')
+ return pretty(ev(a,0))
+}
+function record(x,y,raw=x){
+ done=true
+ if(Number.isFinite(Number(y)))last=y
+ history.unshift({expr:x,result:y,raw,date:new Date().toLocaleString()});history=history.slice(0,100);save('cb-history',history)
+}
+function showHistory(){
+ popup('Calculation history',history.length?history.map((h,i)=>`<button class="listItem" data-history="${i}">${esc(h.expr)} = ${esc(h.result)}<small>${esc(h.date)}</small></button>`).join('')+'<button class="secondary" id="clearHistory">Clear history</button>':'<p class="sub">Your calculations will appear here.</p>')
+ bind('[data-history]',b=>{let h=history[+b.dataset.history];expr=h.raw||h.expr;answer=h.result;done=true;modal.close();go('calc')})
+ if($('clearHistory'))$('clearHistory').onclick=()=>{popup('Clear history?','<button class="primary" id="clearAll">Clear all calculations</button>');$('clearAll').onclick=()=>{history=[];save('cb-history',history);modal.close()}}
+}
+function showMessages(){
+ $('messages').innerHTML=messages.map((s,i)=>`<div class="bubble ${i%2?'':'user'}">${esc(s)}</div>`).join('')
+ $('messages').scrollTop=$('messages').scrollHeight
+}
+function ask(q){
+ if(!q.trim())return
+ let s=mathText(q.replace(/\?$/,'')),a
+ try{
+  if(/^(explain|tell me about)/.test(s)){
+   const match=topics.find(n=>norm(n.title).includes(norm(s.replace(/^(explain|tell me about)\s+(the )?/,''))))
+   if(!match)throw Error('Try searching for that topic in Math Notes.')
+   a=match.title+'\n'+match.body+'\n'+match.formula
+  }else{
+   let raw=s.replace(/^(calculate|what is|solve|differentiate|derivative of|integrate)\s+/,'')
+   if(/^(differentiate|derivative of)/.test(s))a=fmt(simpl(diff(parse(raw))))
+   else if(/^integrate/.test(s))a=fmt(simpl(integ(parse(raw))))+' + C'
+   else if(/\b(lcm|gcd)\b/.test(s)){
+     let nums=s.match(/\d+/g)?.map(Number)
+     if(nums?.length!==2||!nums.every(Number.isSafeInteger)||s.includes('.'))throw Error('Use two whole numbers')
+     const [m,n]=nums,gcd=(a,b)=>b?gcd(b,a%b):a,g=gcd(m,n)
+     a=String(s.includes('lcm')?(g?m/g*n:0):g)
+   }else a=calculate(raw)
+   if(page==='calc'){answer=a;expr=raw;record(q,a,raw);$('expr').value=expr;paint()}
+  }
+ }catch(e){a=e.message+'. Try one of the examples above.'}
+ messages.push(q,a);showMessages();$('question').value='';if($('examples'))$('examples').hidden=true
+}
+theme()
+
+</script><script>// Shared by the SQLite service and the standalone, single-browser edition.
+const Drive = (()=>{
+ const maxBytes=10*1024*1024
+ const seed=()=>({
+  users:[{id:'CB-STUDY',name:'CalcBuddy'}],
+  folders:[
+   ['CALC','Calculus essentials','taylor lagrange parts derivatives',0],
+   ['ALG','Linear algebra','eigen rank det',1],
+   ['CODE','Algorithm basics','Fibonacci LCM GCD Binary',2]
+  ].map(([id,title,refs,color])=>({id:'starter-'+id,owner:'CB-STUDY',title,color,access:'public',code:'DR-'+id+'-STUDY',members:[],refs:refs.split(' '),files:[]}))
+ })
+ const random=(length=16)=>Array.from(crypto.getRandomValues(new Uint8Array(length)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('')
+ const draw=a=>a[crypto.getRandomValues(new Uint32Array(1))[0]%a.length]
+ function verify(test,message='Folder unavailable or access denied.'){
+  if(!test)throw new Error(message)
+ }
+ function newStudent(state){
+  let id,name
+  do{id='CB-'+random(4)+'-'+random(4)}while(state.users.some(u=>u.id===id))
+  do{name=draw(['Nova','Lunar','Pixel','Maple','Indigo','Azure','Solar','Clever','Echo','Ivy','Cosmic','Coral'])+
+   draw(['Owl','Panda','Fox','Otter','Finch','Koala','Lynx','Falcon','Orca','Robin','Hare','Gecko'])+random(3)}
+  while(state.users.some(u=>u.name===name))
+  state.users.push({id,name})
+  return id
+ }
+ const newCode=()=>'DR-'+random(20).match(/.{4}/g).join('-')
+ const clean=s=>String(s??'').trim().replace(/[\x00-\x1f\x7f]/g,'')
+ const normalize=s=>clean(s).replace(/[\s@-]/g,'').toUpperCase()
+ const modes=['private','invite','public']
+ const member=(f,id)=>f.owner===id||f.members.includes(id)
+ function run(state,id,action,p={}){
+  const who=uid=>state.users.find(u=>u.id===uid)
+  const me=who(id)
+  verify(me&&id!=='CB-STUDY','Please reopen CalcBuddy to start a session.')
+  const summary=f=>({id:f.id,title:f.title,color:f.color,access:f.access,owner:who(f.owner).name,own:f.owner===id,
+    joined:member(f,id),count:f.files.length+f.refs.length,people:f.members.length+1})
+  const home=()=>({me,folders:state.folders.filter(f=>f.access==='public'||member(f,id)).map(summary)})
+  const details=f=>({...summary(f),code:f.access==='private'?null:f.code,refs:f.refs,
+   files:f.files.map(({owner,...file})=>({...file,author:who(owner).name,canDelete:owner===id||f.owner===id}))})
+  if(action==='home')return home()
+  if(action==='rename'){
+   const name=clean(p.name).replace(/^@/,'')
+   verify(/^[a-zA-Z][a-zA-Z0-9_]{2,23}$/.test(name),'Use 3–24 letters, numbers or underscores, starting with a letter.')
+   verify(!state.users.some(u=>u.id!==id&&u.name.toLowerCase()===name.toLowerCase()),'That username is taken.')
+   me.name=name;return home()
+  }
+  if(action==='create'){
+   const title=clean(p.title)
+   verify(title.length>0&&title.length<=64,'Enter a folder name of up to 64 characters.')
+   verify(modes.includes(p.access),'Choose a sharing option.')
+   verify(state.folders.filter(f=>f.owner===id).length<100,'Folder limit reached.')
+   const row={id:random(20),owner:id,title,color:state.folders.length%5,access:p.access,code:newCode(),members:[],refs:[],files:[]}
+   state.folders.unshift(row);return details(row)
+  }
+  if(action==='lookup'){
+   const q=normalize(p.query)
+   verify(q.length>0,'Enter a folder ID, a student ID or a username.')
+   const target=state.folders.find(f=>f.access!=='private'&&normalize(f.code)===q)
+   if(target)return [summary(target)]
+   const user=state.users.find(u=>normalize(u.id)===q||normalize(u.name)===q)
+   const rows=state.folders.filter(f=>user&&f.owner===user.id&&f.access==='public')
+   verify(rows.length,'No shared folder found. Check the ID or ask the owner for a current invite code.')
+   return rows.map(summary)
+  }
+  const f=state.folders.find(f=>f.id===p.id)
+  verify(f)
+  if(action==='join'){
+   verify(f.access==='public'||(f.access==='invite'&&normalize(p.query)===normalize(f.code)))
+   if(!member(f,id))f.members.push(id)
+   return details(f)
+  }
+  verify(member(f,id))
+  if(action==='open')return details(f)
+  if(action==='leave'){
+   verify(f.owner!==id)
+   f.members=f.members.filter(x=>x!==id);return home()
+  }
+  if(action==='access'){
+   verify(f.owner===id&&modes.includes(p.access))
+   if(f.access!==p.access||p.reset)f.code=newCode()
+   if(p.access==='private'||p.reset)f.members=[]
+   f.access=p.access
+   return details(f)
+  }
+  if(action==='deleteFolder'){
+   verify(f.owner===id)
+   state.folders=state.folders.filter(x=>x.id!==f.id)
+   return home()
+  }
+  if(action==='add'){
+   verify(p.size>0&&p.size<=maxBytes,'Each file must be under 10 MB.')
+   verify(['image/jpeg','image/png','image/webp','application/pdf'].includes(p.type),'Choose a JPEG, PNG, WebP or PDF file.')
+   const total=state.folders.flatMap(x=>x.files).filter(x=>x.owner===id).reduce((s,x)=>s+x.size,0)
+   verify(total+p.size<=100*1024*1024,'Your 100 MB upload limit has been reached.')
+   const file={id:random(22),name:clean(p.name).replace(/[\\/<>]/g,'_').slice(0,120)||'Study material',type:p.type,size:p.size,owner:id,date:Date.now()}
+   f.files.unshift(file);return details(f)
+  }
+  const file=f.files.find(x=>x.id===p.file)
+  verify(file,'Material unavailable.')
+  if(action==='read')return file
+  if(action==='remove'){
+   verify(file.owner===id||f.owner===id)
+   f.files=f.files.filter(x=>x.id!==file.id);return details(f)
+  }
+  throw Error('Unknown request.')
+ }
+ function typeOf(bytes){
+  const at=(pos,...sig)=>sig.every((n,i)=>bytes[pos+i]===n)
+  if(at(0,255,216,255))return 'image/jpeg'
+  if(at(0,137,80,78,71,13,10,26,10))return 'image/png'
+  if(at(0,82,73,70,70)&&at(8,87,69,66,80))return 'image/webp'
+  if(at(0,37,80,68,70,45))return 'application/pdf'
+  throw Error('Unsupported file. Choose a JPEG, PNG, WebP or PDF.')
+ }
+ return {seed,newStudent,run,typeOf,maxBytes}
+})()
+if(typeof module!=='undefined')module.exports=Drive
+</script><script>Object.assign(paths,{
+ library:'<path d="M3 5v15M7 4v16M11 5v15M15 5l5 15M3 8h4m4 8h1"/>',
+ users:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 5a4 4 0 0 1 0 7m2 3q4 1 4 6"/>',
+ folder:'<path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>',
+ photo:'<rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 19 5-5 4 3 5-6 5 6"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>',
+ invite:'<path d="M9 15l6-6m-4-2 3-3a5 5 0 0 1 7 7l-4 4m-4 2-3 3a5 5 0 0 1-7-7l4-4"/>',
+ dots:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
+})
+const starsLogo=`<svg viewBox="0 0 36 36" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M14 6Q16 17 26 19Q16 21 14 32Q12 21 2 19Q12 17 14 6"/><path d="M26 1Q27 8 34 9Q27 10 26 17Q25 10 18 9Q25 8 26 1M28 23Q29 27 33 28Q29 29 28 34Q27 29 23 28Q27 27 28 23"/></svg>`
+const floating=$('floatRoot'),fab=$('askFab'),chatPanel=document.createElement('section')
+const smallScreen=matchMedia('(max-width: 760px)')
+let expanded=false
+chatPanel.id='askPanel';chatPanel.className='panel ask';chatPanel.setAttribute('aria-label','Ask CalcBuddy')
+chatPanel.innerHTML=`<div class="between"><div class="line"><span class="sparkBadge">${starsLogo}</span><div><h2>Ask CalcBuddy</h2><small>Local math assistant</small></div></div>${ib('closeAsk','Close chat','close')}</div>
+ <div id="examples"><p class="sub">Type or speak a math question.</p>
+ ${['Differentiate x^2 * sin(x)','Find LCM of 12 and 18','Explain Taylor’s theorem'].map(s=>`<button class="example" data-ask="${s}">${s}</button>`).join('')}</div>
+ <div id="messages" aria-live="polite"></div>
+ <form class="chat" id="chat"><input id="question" aria-label="Ask a math question" placeholder="Ask a question…" autocomplete="off">${ib('mic','Voice input','mic')}<button aria-label="Send" class="primary">${icon('send')}</button></form>`
+floating.appendChild(chatPanel)
+fab.innerHTML=starsLogo
+function placeChat(){
+ const dock=page==='calc'&&!smallScreen.matches&&$('chatDock')
+ const target=dock||floating
+ if(chatPanel.parentNode!==target)target.append(chatPanel)
+ fab.hidden=!!dock||expanded
+ $('closeAsk').hidden=!!dock
+ chatPanel.hidden=!dock&&!expanded
+ fab.setAttribute('aria-expanded',String(expanded))
+ $('messages').scrollTop=$('messages').scrollHeight
+}
+function toggleAsk(open){
+ expanded=open;placeChat()
+ if(open)$('question').focus({preventScroll:true})
+ else fab.focus({preventScroll:true})
+}
+fab.onclick=()=>toggleAsk(true)
+$('closeAsk').onclick=()=>toggleAsk(false)
+bind('[data-ask]',b=>ask(b.dataset.ask))
+$('mic').type='button';$('mic').onclick=voice
+$('chat').onsubmit=e=>{e.preventDefault();ask($('question').value)}
+smallScreen.addEventListener('change',placeChat)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded&&!modal.open)toggleAsk(false)})
+function adjustChat(){
+ if(!window.visualViewport)return
+ const vp=window.visualViewport
+ floating.style.setProperty('--keyboard',Math.max(0,innerHeight-vp.height-vp.offsetTop)+'px')
+ floating.style.setProperty('--visible',vp.height+'px')
+}
+window.visualViewport?.addEventListener('resize',adjustChat)
+window.visualViewport?.addEventListener('scroll',adjustChat)
+adjustChat()
+
+const offline=location.protocol==='file:'
+let dbPromise
+function localDb(){
+ if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('calcbuddy-library',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('drive')
+  req.onsuccess=()=>resolve(req.result)
+  req.onerror=()=>reject(Error('Allow browser storage to use your library.'))
+ })
+ return dbPromise
+}
+async function localRequest(action,p,blob){
+ if(blob){p.size=blob.size;p.type=Drive.typeOf(new Uint8Array(await blob.slice(0,16).arrayBuffer()))}
+ const db=await localDb()
+ return new Promise((resolve,reject)=>{
+  let value
+  const tx=db.transaction('drive','readwrite'),store=tx.objectStore('drive'),req=store.get('data')
+  tx.oncomplete=()=>resolve(value)
+  tx.onabort=()=>reject(Error('Storage unavailable. Check free space on this device.'))
+  req.onsuccess=()=>{
+   try{
+    const state=req.result||Drive.seed()
+    if(!state.me)state.me=Drive.newStudent(state)
+    const prev=action==='deleteFolder'?state.folders.find(f=>f.id===p.id)?.files:[]
+    value=Drive.run(state,state.me,action,p)
+    if(action==='add')store.put(blob,value.files[0].id)
+    if(action==='read'){const get=store.get(p.file);get.onsuccess=()=>{value=get.result}}
+    if(action==='remove')store.delete(p.file)
+    if(action==='deleteFolder')prev.forEach(file=>store.delete(file.id))
+    store.put(state,'data')
+   }catch(e){reject(e);tx.abort()}
+  }
+ })
+}
+async function request(action,p={},blob){
+ if(offline)return localRequest(action,p,blob)
+ const headers={'X-CalcBuddy':'1'}
+ let url='/library?action='+action
+ if(blob){headers['X-Filename']=encodeURIComponent(blob.name);url+='&id='+encodeURIComponent(p.id)}
+ else headers['Content-Type']='application/json'
+ let res
+ try{res=await fetch(url,{method:'POST',headers,body:blob||JSON.stringify(p),cache:'no-store'})}
+ catch{throw Error('Library server unavailable. Reconnect and try again.')}
+ if(res.ok&&action==='read')return res.blob()
+ const value=await res.json().catch(()=>({error:'Start the CalcBuddy server to use sharing.'}))
+ if(!res.ok||value.error)throw Error(value.error||'Request failed.')
+ return value
+}
+const guarded=fn=>async e=>{
+ const b=e?.currentTarget
+ if(b?.dataset.busy)return
+ if(b)b.dataset.busy='1'
+ try{await fn(e)}catch(err){
+  if(modal.open){
+   let line=$('driveError')
+   if(!line){line=document.createElement('p');line.id='driveError';line.setAttribute('role','alert');modal.append(line)}
+   line.textContent=err.message
+  }else toast(err.message)
+ }finally{if(b)delete b.dataset.busy}
+}
+let directory,currentFolder=null,section='Community',searchTerm='',epoch=0
+const accessLabel={private:'Private',invite:'Invite only',public:'Public'}
+const accessIcon={private:'lock',invite:'invite',public:'globe'}
+const accessText={private:'Only you can open this folder.',invite:'Anyone with the folder ID can join, view and add files.',public:'Anyone on this server can find the folder, join and add files.'}
+const builtins=[...topics,...algorithms]
+function profile(data){
+ directory=data
+ const me=data.me
+ $('student').textContent=me.name.slice(0,2).toUpperCase()
+ $('student').title='@'+me.name+' · '+me.id
+}
+const ready=request('home').then(profile).catch(()=>{$('student').textContent='?'})
+function codeLine(label,value){
+ return `<div class="codeLine"><div><small>${label}</small><strong>${esc(value)}</strong></div><button type="button" class="icon" title="Copy ${label}" aria-label="Copy ${label}" data-copy-id="${esc(value)}">${icon('copy')}</button></div>`
+}
+function wireCopy(){
+ bind('[data-copy-id]',b=>guarded(async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.copyId)}
+  catch{const field=document.createElement('textarea');field.value=b.dataset.copyId;(modal.open?modal:document.body).append(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw Error('Select and copy the ID manually.')}
+  b.textContent='✓';setTimeout(()=>b.innerHTML=icon('copy'),1300)
+ })())
+}
+$('student').onclick=guarded(async()=>{
+ await ready
+ if(!directory)profile(await request('home'))
+ const me=directory.me
+ popup('Student profile',`<form id="profileForm"><label>Username<input required id="handle" value="${esc(me.name)}" minlength="3" maxlength="24" pattern="[A-Za-z][A-Za-z0-9_]{2,23}" autocomplete="off"></label>
+ ${codeLine('Student ID',me.id)}
+ <p class="sub help">${offline?'This profile and its files are local to this browser.':'Share your ID or @username to help classmates find your public folders. Your profile is tied to this browser. Clearing cookies loses access.'}</p>
+ <button class="primary">Save username</button></form>`)
+ wireCopy()
+ $('profileForm').onsubmit=guarded(async e=>{
+  e.preventDefault()
+  profile(await request('rename',{name:$('handle').value}))
+  modal.close();toast('Username saved')
+  if(page==='library')openLibrary()
+ })
+})
+const folderArt=`<svg viewBox="0 0 430 248" fill="none" class="art" aria-hidden="true">
+<defs>
+ <linearGradient id="folderFront" x1=".1" x2=".8" y2="1"><stop stop-color="#b9a7ff"/><stop offset="1" stop-color="#8c69ff"/></linearGradient>
+ <path id="shine" d="M0-13Q2-2 11 0Q2 2 0 13Q-2 2-11 0Q-2-2 0-13"/>
+</defs>
+<ellipse cx="224" cy="215" rx="134" ry="12" fill="#a290fc" opacity=".27"/>
+<path d="M106 197C7 190 7 98 47 105C82 110 -3 175 6 80M277 186C434 217 425 89 389 124S443 131 422 65" stroke="#ab99fa" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+<g fill="#8864f1"><use href="#shine" x="73" y="66"/><use href="#shine" x="342" y="39"/><use href="#shine" x="372" y="196"/></g>
+<g fill="#ffac32"><use href="#shine" x="173" y="24"/><use href="#shine" x="71" y="154"/><use href="#shine" x="365" y="87"/></g>
+<g stroke="#3c2f73" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" transform="rotate(-5 220 130)">
+ <path d="M104 203 90 68Q89 55 101 55h68l22 21h120q12 0 12 11l7 109q1 15-16 15H118q-12 0-14-8Z" fill="#7150df"/>
+ <g transform="rotate(-10 170 96)"><rect x="123" y="35" width="120" height="147" rx="8" fill="#fffdf6"/>
+ <path d="M139 54h51" stroke="#916ff7" stroke-width="6"/>
+ <path d="M139 71h75m-75 11h52m-52 11h75m-75 11h60" stroke="#c2b7f5" stroke-width="4"/></g>
+ <g transform="rotate(17 275 96)"><rect x="219" y="39" width="108" height="105" rx="8" fill="white"/>
+ <rect x="229" y="49" width="88" height="74" rx="4" fill="#c5eaff" stroke-width="2"/>
+ <circle cx="293" cy="66" r="8" fill="#ffbf49" stroke="none"/>
+ <path d="m230 99 29-33 35 42 22-21v35h-86Z" fill="#8367eb" stroke="none"/><path d="m246 122 44-39 26 25v14Z" fill="#51c4ac" stroke="none"/></g>
+ <path d="M109 202 120 107q1-10 12-10h66l17 17h122q12 0 10 12l-16 77q-2 9-13 9H120q-11 0-11-10Z" fill="url(#folderFront)"/>
+ <path d="M122 194l10-84h61" stroke="#d9ccff" stroke-width="5"/>
+ <g transform="translate(226 159) rotate(5)"><circle r="32" fill="#fffdf9"/><circle cx="-8" cy="-6" r="6" fill="#9777ed"/><path d="M-21 13q1-12 13-12T5 13Z" fill="#9777ed"/><circle cx="10" cy="-5" r="5" fill="#ffc555"/><path d="M6 3q13-3 15 10H11" fill="#ffc555"/></g>
+</g></svg>`
+const colors=[['#8256eb','#bba7ff'],['#149b86','#74ddc0'],['#367bd9','#8abaff'],['#ef8d35','#ffd28b'],['#dc5a91','#f9accb']]
+function folderIcon(x){
+ const [a,b]=colors[x.color%5]
+ return `<svg class="folderArt" viewBox="0 0 64 55" aria-hidden="true"><path fill="${a}" d="M3 10q0-6 6-6h14l8 7h22q6 0 6 6v29H4Z"/><rect x="9" y="14" width="44" height="18" rx="3" fill="#fff"/><path fill="${b}" d="M5 19h54q5 0 4 5l-4 22q-1 5-6 5H10q-5 0-6-5L1 24q-1-5 4-5Z"/><path d="M9 24h16" stroke="#fff" opacity=".7" stroke-linecap="round" stroke-width="3"/></svg>`
+}
+const plural=(n,s)=>n+' '+s+(n===1?'':'s')
+function folderCard(x){
+ return `<article class="folderCard"><button class="folderOpen" data-folder="${x.id}"><span class="folderHead">${folderIcon(x)}<span class="access">${icon(accessIcon[x.access])}${accessLabel[x.access]}</span></span><strong>${esc(x.title)}</strong><small>${x.own?'Owned by you':'@'+esc(x.owner)}</small></button>
+ <div class="between stats"><span>${icon('file')}${plural(x.count,'file')}</span><span>${icon('users')}${plural(x.people,'member')}</span><button class="secondary mini" data-folder="${x.id}">${x.joined?'Open':'Join'}</button></div></article>`
+}
+function renderFolders(){
+ if(!$('folderList'))return
+ const entries=directory.folders.filter(x=>section==='Community'?x.access==='public':section==='Joined'?x.joined&&!x.own:x.own)
+ const filtered=entries.filter(x=>(x.title+' @'+x.owner).toLowerCase().includes(searchTerm.toLowerCase()))
+ $('folderList').innerHTML=filtered.map(folderCard).join('')||`<div class="empty panel">${icon('folder')}<h3>${searchTerm?'No matching folders':section==='Joined'?'No joined folders yet':'Create your first folder'}</h3><p class="sub">${searchTerm?'Try a different folder or username.':section==='Joined'?'Browse Community or enter a folder ID to join.':'Choose New folder to organize photos and PDFs.'}</p></div>`
+ bind('[data-folder]',b=>enter(directory.folders.find(x=>x.id===b.dataset.folder)))
+}
+async function openLibrary(){
+ const ticket=++epoch
+ main.innerHTML='<p class="sub">Opening Library…</p>'
+ try{
+  await ready
+  const data=await request('home')
+  if(page!=='library'||epoch!==ticket)return
+  profile(data)
+  if(currentFolder){
+   try{const row=await request('open',{id:currentFolder.id});if(epoch===ticket&&page==='library')renderFolder(row);return}
+   catch{currentFolder=null}
+  }
+  showHome()
+ }catch(e){
+  if(page!=='library'||epoch!==ticket)return
+  main.innerHTML=`<section class="panel empty"><h2>Library unavailable</h2><p>${esc(e.message)}</p><br><button class="secondary" id="retry">Retry</button></section>`
+  $('retry').onclick=openLibrary
+ }
+}
+function showHome(){
+ const me=directory.me
+ main.innerHTML=`<section class="hero driveHero"><div class="heroCopy"><h1>Library</h1><p>Organize study materials and share with classmates.</p>
+ <div class="row"><button class="primary" id="createFolder">${icon('plus')}New folder</button><button class="secondary" id="joinById">${icon('invite')}Join by ID</button></div></div>${folderArt}</section>
+ <div class="identity"><button id="profileLink">@${esc(me.name)}</button><span>·</span><button title="Copy student ID" data-copy-id="${me.id}">${me.id} ${icon('copy')}</button></div>
+ ${offline?'<p class="sub help">Standalone edition · Files stay in this browser. Use the server edition to share with other students.</p>':''}
+ <div class="tools folderTools"><div class="tabs">${[['My folders','folder'],['Joined','users'],['Community','globe']].map(([s,i])=>`<button data-section="${s}" class="${section===s?'active':''}" aria-pressed="${s===section}">${icon(i)}${s}</button>`).join('')}</div>
+ <label class="filter">${icon('search')}<input id="findFolder" aria-label="Search folders" placeholder="Search folders" value="${esc(searchTerm)}"></label></div>
+ <section id="folderList" aria-live="polite"></section>`
+ $('profileLink').onclick=()=>$('student').click()
+ $('createFolder').onclick=()=>folderForm()
+ $('joinById').onclick=joinDialog
+ wireCopy()
+ bind('[data-section]',b=>{section=b.dataset.section;searchTerm='';openLibrary()})
+ $('findFolder').oninput=e=>{searchTerm=e.target.value;renderFolders()}
+ renderFolders()
+}
+
+
+function folderForm(folder){
+ const editing=!!folder
+ popup(editing?'Manage access':'New folder',`<form id="createDrive">${editing?'':'<label>Folder name<input id="folderTitle" required maxlength="64" placeholder="e.g. Calculus revision" autocomplete="off"></label>'}
+ <label>Who can join?<span class="langwrap shareMode"><select id="sharing">${Object.keys(accessLabel).map(m=>`<option value="${m}" ${folder?.access===m?'selected':''}>${accessLabel[m]}</option>`).join('')}</select>${icon('down')}</span></label>
+ <p id="accessHelp" class="help sub"></p>
+ ${editing&&folder.access!=='private'?'<label class="resetLine"><input type="checkbox" id="resetMembers">Remove current members and replace the folder ID</label>':''}
+ <button class="primary">${editing?'Save changes':'Create folder'}</button></form>`)
+ const select=$('sharing')
+ select.onchange=()=>{
+  const warn=editing&&select.value!==folder.access
+  $('accessHelp').textContent=accessText[select.value]+(warn?(select.value==='private'?' Current members lose access.':' The folder ID will change. Existing members keep access unless removed.'):'')+(offline?' This copy works only in this browser.':'')
+ }
+ select.onchange()
+ $('createDrive').onsubmit=guarded(async e=>{
+  e.preventDefault()
+  const f=editing?await request('access',{id:folder.id,access:select.value,reset:!!$('resetMembers')?.checked}):await request('create',{title:$('folderTitle').value,access:select.value})
+  modal.close();section='My folders';searchTerm='';renderFolder(f);toast(editing?'Access updated':'Folder created')
+ })
+ if(!editing)$('folderTitle').focus()
+}
+function joinDialog(){
+ popup('Join by ID',`<form id="lookupForm"><label>Folder ID, student ID or @username<input id="lookup" required autocomplete="off" maxlength="60" placeholder="Paste an ID or enter a username"></label><p class="help sub">Student IDs and usernames show public folders only. For invite-only folders, use the folder ID.</p><button class="primary">Find folders</button></form><div id="found"></div>`)
+ $('lookup').focus()
+ $('lookup').oninput=()=>{$('found').innerHTML='';$('driveError')?.remove()}
+ $('lookupForm').onsubmit=guarded(async e=>{
+  e.preventDefault()
+  const box=$('found'),q=$('lookup').value.trim()
+  box.innerHTML='';$('driveError')?.remove()
+  const matches=await request('lookup',{query:q})
+  if(!box.isConnected||q!==$('lookup').value.trim())return
+  box.innerHTML=matches.map(x=>`<div class="between resultRow"><div><strong>${esc(x.title)}</strong><small>@${esc(x.owner)} · ${accessLabel[x.access]}</small></div><button class="secondary" data-join="${x.id}">${x.joined?'Open':'Join'}</button></div>`).join('')
+  bind('[data-join]',b=>enter(matches.find(x=>x.id===b.dataset.join),q))
+ })
+}
+async function enter(x,query=''){
+ await guarded(async()=>{
+  const ticket=++epoch
+  const f=await request(x.joined?'open':'join',{id:x.id,query})
+  if(page!=='library'||epoch!==ticket)return
+  if(modal.open)modal.close()
+  if(!x.joined){section='Joined';toast('Joined '+x.title)}
+  searchTerm='';renderFolder(f);window.scrollTo(0,0)
+ })()
+}
+function backToLibrary(){
+ currentFolder=null;openLibrary();window.scrollTo(0,0)
+}
+const fileSize=bytes=>bytes<1024?bytes+' B':bytes<1048576?Math.ceil(bytes/1024)+' KB':(bytes/1048576).toFixed(1)+' MB'
+function renderFolder(f){
+ if(page!=='library')return
+ currentFolder=f
+ const refs=f.refs.map(id=>builtins.find(x=>x.id===id)).filter(Boolean)
+ main.innerHTML=`<div class="row crumb"><button id="allFolders">${icon('library')}Library</button><span>/</span>${f.own?'My folders':'Joined'}</div>
+ <section class="panel folderDetail"><div class="between"><div class="line">${folderIcon(f)}<div><h2>${esc(f.title)}</h2><small>${accessLabel[f.access]} · @${esc(f.owner)} · ${plural(f.people,'member')}</small></div></div>
+ <div class="row">${ib('reloadFiles','Refresh folder','hist')}${ib('settings','Folder options','dots')}</div></div>
+ ${f.code?codeLine('Folder ID',f.code):'<p class="sub help">Only you have access. Use folder options to invite classmates.</p>'}
+ </section>
+ <div class="between materialsHead"><h2>Materials <small>${f.count}</small></h2><button class="primary" id="upload">${icon('plus')}Add material</button></div>
+ <div class="materials">${f.files.map(file=>`<article class="entry"><button class="open" data-material="${file.id}"><span class="glyph ${file.type==='application/pdf'?'gly3':'gly2'}">${icon(file.type==='application/pdf'?'file':'photo')}</span><span><strong>${esc(file.name)}</strong><small>@${esc(file.author)} · ${fileSize(file.size)}</small></span></button></article>`).join('')}
+ ${refs.map(n=>`<article class="entry"><button class="open" data-ref="${n.id}">${glyph(n)}<span><strong>${esc(n.title)}</strong><small>Study sheet · @CalcBuddy</small></span></button></article>`).join('')}
+ ${f.count?'':'<div class="panel empty">'+icon('photo')+'<h3>No materials yet</h3><p class="sub">Add a photo from your gallery or choose a PDF.</p></div>'}</div>`
+ $('allFolders').onclick=backToLibrary
+ $('reloadFiles').onclick=guarded(async()=>{const data=await request('open',{id:f.id});if(currentFolder?.id===f.id){renderFolder(data);toast('Folder refreshed')}})
+ $('upload').onclick=()=>addMaterial(f)
+ $('settings').onclick=()=>folderOptions(f)
+ wireCopy()
+ bind('[data-material]',b=>previewFile(f,f.files.find(x=>x.id===b.dataset.material)))
+ bind('[data-ref]',b=>{
+  const n=refs.find(x=>x.id===b.dataset.ref)
+  const text=[n.title,n.body,n.formula||snippet(n.id,'Python'),'Example',n.example].join('\n\n')
+  popup(n.title,`<p>${esc(n.body)}</p>${n.formula?'<div class="formula">'+esc(n.formula)+'</div>':'<pre>'+esc(snippet(n.id,'Python'))+'</pre>'}<h3>Example</h3><p>${esc(n.example)}</p><br><button class="secondary" id="download">Save study sheet</button>`)
+  $('download').onclick=()=>downloadBlob(new Blob([text],{type:'text/plain;charset=utf-8'}),n.title+'.txt')
+ })
+}
+function folderOptions(f){
+ popup('Folder options',`<p class="sub help">${esc(f.title)} · ${accessLabel[f.access]}</p><div class="row">${f.own?'<button id="manage" class="secondary">Manage access</button>':''}<button class="secondary danger" id="exitFolder">${f.own?'Delete folder':'Leave folder'}</button></div>`)
+ if(f.own)$('manage').onclick=()=>folderForm(f)
+ $('exitFolder').onclick=()=>{
+  popup(f.own?'Delete folder?':'Leave folder?',`<p class="help">${f.own?'All files in this folder will be permanently deleted for everyone.':'Your uploads will stay in the shared folder. Remove any files you want to take down before leaving.'}</p><button id="confirmAction" class="primary">${f.own?'Delete permanently':'Leave folder'}</button>`)
+  $('confirmAction').onclick=guarded(async()=>{await request(f.own?'deleteFolder':'leave',{id:f.id});modal.close();backToLibrary()})
+ }
+}
+function addMaterial(f){
+ popup('Add material',`<p class="sub help">${f.access==='public'?'Anyone on this server can join and view these files.':f.access==='invite'?'Members and anyone with the ID can see these files.':'Only you can view these files.'} Share study materials without personal details.</p>
+ <div class="row"><button class="secondary" id="gallery">${icon('photo')}Gallery</button><button class="secondary" id="browse">${icon('file')}Choose files</button></div>
+ <input hidden type="file" multiple id="photos" accept="image/jpeg,image/png,image/webp"><input hidden type="file" multiple id="files" accept="image/jpeg,image/png,image/webp,application/pdf">
+ <p class="help sub">JPEG, PNG, WebP or PDF · Up to 10 MB each</p><div id="picked"></div><button class="primary" hidden id="sendFiles">Upload</button>`)
+ const send=$('sendFiles'),picked=$('picked')
+ let selection=[]
+ $('gallery').onclick=()=>$('photos').click()
+ $('browse').onclick=()=>$('files').click()
+ $('photos').onchange=$('files').onchange=e=>{
+  $('driveError')?.remove()
+  selection=Array.from(e.target.files)
+  picked.innerHTML=selection.map(file=>`<div class="picked">${esc(file.name)} · ${fileSize(file.size)}</div>`).join('')
+  send.hidden=!selection.length
+  send.textContent='Upload '+plural(selection.length,'file')
+ }
+ send.onclick=guarded(async()=>{
+  const dismiss=$('dismiss')
+  const prevent=e=>e.preventDefault()
+  modal.addEventListener('cancel',prevent)
+  const controls=[dismiss,$('gallery'),$('browse'),send]
+  controls.forEach(b=>b.disabled=true)
+  try{
+   const total=selection.length
+   while(selection.length){
+    const file=selection[0]
+    send.textContent='Uploading '+(total-selection.length+1)+' of '+total
+    if(!file.size||file.size>Drive.maxBytes)throw Error('Choose nonempty files up to 10 MB each.')
+    const fresh=await request('add',{id:f.id},file)
+    renderFolder(fresh)
+    selection.shift();picked.firstElementChild?.remove()
+   }
+   modal.close();toast('Added '+plural(total,'file'))
+  }finally{
+   controls.forEach(b=>b.disabled=false);modal.removeEventListener('cancel',prevent);send.textContent='Upload remaining files'
+  }
+ })
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a')
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+const previewFile=guarded(async(f,file)=>{
+ popup(file.name,`<div id="filePreview" class="sub">Opening file…</div>`)
+ const box=$('filePreview')
+ const blob=await request('read',{id:f.id,file:file.id})
+ if(!box.isConnected)return
+ const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','application/pdf':'pdf'}[file.type]
+ box.innerHTML=`<p class="help">@${esc(file.author)} · ${fileSize(file.size)} · ${new Date(file.date).toLocaleDateString()}</p><div id="imageSlot"></div><div class="row"><button class="primary" id="download">Download ${ext.toUpperCase()}</button>${file.canDelete?'<button class="secondary danger" id="removeFile">Remove</button>':''}</div>`
+ if(ext!=='pdf'){
+  const img=new Image(),url=URL.createObjectURL(blob)
+  img.src=url;img.alt=file.name
+  img.onload=img.onerror=()=>URL.revokeObjectURL(url)
+  $('imageSlot').append(img)
+ }
+ $('download').onclick=()=>downloadBlob(blob,file.name.replace(/\.[^.]+$/,'').replace(/[\u202a-\u202e\u2066-\u2069]/g,'')+'.'+ext)
+ if(file.canDelete)$('removeFile').onclick=()=>{
+  popup('Remove file?',`<p class="help">This permanently removes ${esc(file.name)} from the folder for everyone.</p><button class="primary" id="removeNow">Remove file</button>`)
+  $('removeNow').onclick=guarded(async()=>{renderFolder(await request('remove',{id:f.id,file:file.id}));modal.close()})
+ }
+})
+go('library')
+</script></body></html>
