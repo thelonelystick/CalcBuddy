@@ -24,6 +24,10 @@ The username and student ID identify a browser session. They cannot sign a stude
 
 For a shared deployment, run a single Node instance with a persistent database behind an HTTPS reverse proxy. Set `CALCBUDDY_ORIGIN` to the exact HTTPS origin without a trailing slash, preserve the Host header, and proxy to the loopback port (default 4173). `PORT` and `CALCBUDDY_HOST` configure the listening socket. Before allowing untrusted users, add managed authentication, moderation, upload scanning, rate limits and backups. This build is intended for local testing or a trusted group.
 
+## Vercel deployment
+
+Vercel builds and publishes the standalone browser edition from `CalcBuddy.html`. Its library and study data are stored in each visitor's browser; shared folders, uploads and cross-device sync are not available in this static deployment. The `npm run build` command generates `public/index.html`, which Vercel serves as the site. Use the persistent Node server described above if you need the shared library.
+
 ## Standalone copy
 
 Opening `CalcBuddy.html` directly runs a separate single-browser version. Its Library uses IndexedDB and includes the bundled study sheets. IDs from this file cannot connect to another device or the server edition. It does not sync changes with the server. The floating assistant uses local math rules and browser speech recognition where supported.

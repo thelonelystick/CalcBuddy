@@ -6,6 +6,6 @@
   "scripts": {
     "start": "node server.cjs",
     "test": "node check.cjs && node library-test.cjs",
-    "build": "node check.cjs"
+    "build": "node check.cjs && node build-static.cjs"
   }
 }
