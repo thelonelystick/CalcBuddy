@@ -3,7 +3,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
 const {randomBytes}=require('node:crypto')
 const {DatabaseSync}=require('node:sqlite')
 const Drive=require('./drive-core.js')
-const staticFiles={'index.html':'text/html','style.css':'text/css','app.js':'text/javascript','drive-core.js':'text/javascript','library.js':'text/javascript','CalcBuddy.html':'text/html'}
+const staticFiles={'index.html':'text/html','style.css':'text/css','app.js':'text/javascript','drive-core.js':'text/javascript','library.js':'text/javascript','CalcBuddy.html':'text/html','assets/favicon.png':'image/png','assets/calcbuddy-logo.png':'image/png'}
 const host=process.env.CALCBUDDY_HOST||'127.0.0.1',port=Number(process.env.PORT||4173)
 const db=new DatabaseSync(process.env.CALCBUDDY_DB||path.join(__dirname,'.library.sqlite'))
 db.exec('CREATE TABLE IF NOT EXISTS library (id INTEGER PRIMARY KEY, data TEXT);CREATE TABLE IF NOT EXISTS sessions (key TEXT PRIMARY KEY, student TEXT);CREATE TABLE IF NOT EXISTS uploads (id TEXT PRIMARY KEY, data BLOB)')

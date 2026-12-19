@@ -23,6 +23,7 @@ header{background:var(--card);border-bottom:1px solid var(--rule)}
 .top,.actions,.brand,nav,.tools,.tabs,.row,.between,.search,.entry,.line,.langwrap{display:flex;align-items:center}
 .top{max-width:1264px;margin:auto;padding:0 4%;height:78px;justify-content:space-between;position:relative}
 .brand{gap:10px;font-weight:750;font-size:1.45rem;letter-spacing:-1px}
+.brand img{border-radius:9px;object-fit:cover}
 nav{gap:9px;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 nav button{border-radius:12px;padding:11px 18px;font-size:.96rem;color:var(--sub);font-weight:600}
 nav button.active{background:var(--soft);color:var(--accent)}
