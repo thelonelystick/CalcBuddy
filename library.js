@@ -52,7 +52,7 @@ window.visualViewport?.addEventListener('resize',adjustChat)
 window.visualViewport?.addEventListener('scroll',adjustChat)
 adjustChat()
 
-const offline=location.protocol==='file:'
+let offline=location.protocol==='file:'
 let dbPromise
 function localDb(){
  if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
@@ -93,12 +93,14 @@ async function request(action,p={},blob){
  if(blob){headers['X-Filename']=encodeURIComponent(blob.name);url+='&id='+encodeURIComponent(p.id)}
  else headers['Content-Type']='application/json'
  let res
- try{res=await fetch(url,{method:'POST',headers,body:blob||JSON.stringify(p),cache:'no-store'})}
- catch{throw Error('Library server unavailable. Reconnect and try again.')}
- if(res.ok&&action==='read')return res.blob()
- const value=await res.json().catch(()=>({error:'Start the CalcBuddy server to use sharing.'}))
- if(!res.ok||value.error)throw Error(value.error||'Request failed.')
- return value
+ try{
+  res=await fetch(url,{method:'POST',headers,body:blob||JSON.stringify(p),cache:'no-store'})
+  if(res.ok&&action==='read')return res.blob()
+  const value=await res.json().catch(()=>null)
+  if(res.ok&&!value?.error)return value
+ }catch{}
+ offline=true
+ return localRequest(action,p,blob)
 }
 const guarded=fn=>async e=>{
  const b=e?.currentTarget
